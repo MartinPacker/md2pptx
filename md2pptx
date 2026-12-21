@@ -3746,11 +3746,22 @@ def createTableBlock(slideInfo, slide, renderingRectangle, tableBlockNumber):
             numberedTableCaptions = globals.processingOptions.getCurrentOption("numberedTableCaptions")
 
             if numberedTableCaptions:
-                captionMarkdown = f"*Table {globals.tableNumber}. {tableCaptions[tableBlockNumber]}*"
+                captionText = f"Table {globals.tableNumber}. {tableCaptions[tableBlockNumber]}"
 
                 globals.tableNumber += 1
             else:
-                captionMarkdown = f"*{tableCaptions[tableBlockNumber]}*"
+                captionText = tableCaptions[tableBlockNumber]
+
+            defaultTableCaptionClass = globals.processingOptions.getCurrentOption("defaultTableCaptionClass")
+            if defaultTableCaptionClass != "":
+                captionText = "".join(
+                    part
+                    if part == "" or part.startswith("<span")
+                    else f'<span class="{defaultTableCaptionClass}">{part}</span>'
+                    for part in re.split(r"(<span[^>]*>.*?</span>)", captionText)
+                )
+
+            captionMarkdown = f"*{captionText}*"
             
             if tableCaptionAtTop:
                 captionShape = slide.shapes.add_textbox(
@@ -5175,6 +5186,7 @@ globals.processingOptions.setOptionValuesArray(
         ["tableCaptionAtTop", False],
         ["tableCaptionHeight", 0.4],
         ["tableCaptionAlignment", "l"],
+        ["defaultTableCaptionClass", ""],
     ]
 )
 
@@ -5596,6 +5608,9 @@ for line in metadata_lines:
 
     elif name == "tablecaptionalignment":
         globals.processingOptions.setOptionValues(name, value[:1])
+
+    elif name == "defaulttablecaptionclass":
+        globals.processingOptions.setOptionValues(name, value)
 
     elif name == "abstracttitle":
         globals.processingOptions.setOptionValues(name, value)
