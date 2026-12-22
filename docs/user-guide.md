@@ -149,6 +149,7 @@ As you can see in the [change log](#change-log), md2pptx is frequently updated -
 			* [Controlling Whether Empty Table Cells Cause Column Spanning - `SpanCells`](#controlling-whether-empty-table-cells-cause-column-spanning-spancells)
 			* [Controlling Whether Tables Have Drop Shadows - `tableShadow`](#controlling-whether-tables-have-drop-shadows-tableshadow)
 			* [Controlling Whether Table Captions Have Table Numbers - `numberedTableCaptions`](#controlling-whether-table-captions-have-table-numbers-numberedtablecaptions)
+			* [Styling Every Table Caption - `defaultTableCaptionClass`](#styling-every-table-caption-defaulttablecaptionclass)
 			* [Controlling Whether Table Captions Are Above Or Below The Table - `tableCaptionAtTop`](#controlling-whether-table-captions-are-above-or-below-the-table-tablecaptionattop)
 			* [Controlling A Table Caption's Height - `tableCaptionHeight`](#controlling-a-table-captions-height-tablecaptionheight)
 			* [Controlling Table Captions' Alignment - `tableCaptionAlignment`](#controlling-table-captions-alignment-tablecaptionalignment)
@@ -2720,6 +2721,27 @@ The default is `no` - as most presentations don't want them.
 With this option the first table with a caption is numbered "1".
 The table number is incremented by 1 for every table with a caption.
 It would be odd for it to be incremented for a table without a caption - as it would leave a gap in the visible numbering.
+
+##### Styling Every Table Caption - `defaultTableCaptionClass`
+<a id="styling-every-table-caption-defaulttablecaptionclass"></a>
+
+You can give every table caption a class, defined with [`style.fgcolor`](#associating-a-class-name-with-a-foreground-colour-with-stylefgcolor), `style.bgcolor` or [`style.emphasis`](#associating-a-class-name-with-text-emphasis-with-style-emphasis):
+
+    style.fgcolor.turquoise: 40E0D0
+    style.emphasis.turquoise: italic
+    defaultTableCaptionClass: turquoise
+
+The caption takes the class, including the "Table 1." prefix when [`numberedTableCaptions`](#controlling-whether-table-captions-have-table-numbers-numberedtablecaptions) is on.
+
+A caption is normally italic. With a class it takes the class's styling instead, so add `italic` with `style.emphasis`, as above, to keep it italic.
+
+A `<span>` element inside a caption keeps its own class. The rest of the caption takes the default class. For example, with the metadata above:
+
+    [Results for <span class="red">2026</span>]
+
+shows "2026" in the `red` class and the rest in `turquoise`.
+
+The default is no class.
 
 ##### Controlling Whether Table Captions Are Above Or Below The Table - `tableCaptionAtTop`
 <a-id="controlling-whether-table-captions-are-above-or-below-the-table-tablecaptionattop"></a>
