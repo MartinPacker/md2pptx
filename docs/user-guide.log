@@ -1,6 +1,6 @@
 
-mdpre Markdown Preprocessor v1.2.2 (31 August, 2026)
-====================================================
+mdpre Markdown Preprocessor v1.3.1 (20 December, 2026)
+======================================================
 
 Cheetah templating engine imported
 
@@ -15,7 +15,7 @@ Def input = stdin
 
 Def node = Mac-Studio-Max.local
 
-Def version = Darwin Kernel Version 27.0.0: Tue Aug 11 22:18:52 PDT 2026; root:xnu-13432.1.9~3/RELEASE_ARM64_T6000
+Def version = Darwin Kernel Version 27.4.0: Sat Dec  5 00:11:05 PST 2026; root:xnu-13432.80.42~45/RELEASE_ARM64_T6000
 
 Def architecture = 64bit Mach-O
 
@@ -23,7 +23,7 @@ Def machine = arm64
 
 Def system = Darwin
 
-Def release = 27.0.0
+Def release = 27.4.0
 
 Def python_version = 3.14.3
 
@@ -31,21 +31,21 @@ Def python_implementation = CPython
 
 Def processor = arm
 
-Def mdpre_date = 31 August, 2026
+Def mdpre_date = 20 December, 2026
 
-Def mdpre_level = 1.2.2
+Def mdpre_level = 1.3.1
 
 Def userid = martinpacker
 
-Def day = 31
+Def day = 22
 
-Def month = August
+Def month = December
 
 Def year = 2026
 
-Def time = 15&colon;22
+Def time = 10&colon;20
 
-Def date = 31 August&comma; 2026
+Def date = 22 December&comma; 2026
 
 Def TOC = Table Of Contents
 
@@ -343,6 +343,10 @@ CSV Stop
 ..... ..... ..... .....  Controlling Whether Tables Have Drop Shadows - `tableShadow`
 
 ..... ..... ..... .....  Controlling Whether Table Captions Have Table Numbers - `numberedTableCaptions`
+
+..... ..... ..... .....  Controlling Whether Table Captions Have Table Numbers - `numberedTableCaptions`
+
+..... ..... ..... .....  Styling Every Table Caption - `defaultTableCaptionClass`
 
 ..... ..... ..... .....  Controlling Whether Table Captions Are Above Or Below The Table - `tableCaptionAtTop`
 
@@ -894,7 +898,7 @@ CSV Stop
 
 .....  Building This User Guide
 
-----------------------------------------------------
+------------------------------------------------------
 - Processing completed.
-----------------------------------------------------
+------------------------------------------------------
 

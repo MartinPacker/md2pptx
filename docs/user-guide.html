@@ -1438,6 +1438,8 @@ img {
 <li><a href="#controlling-whether-empty-table-cells-cause-column-spanning-spancells">Controlling Whether Empty Table Cells Cause Column Spanning - <code>SpanCells</code></a></li>
 <li><a href="#controlling-whether-tables-have-drop-shadows-tableshadow">Controlling Whether Tables Have Drop Shadows - <code>tableShadow</code></a></li>
 <li><a href="#controlling-whether-table-captions-have-table-numbers-numberedtablecaptions">Controlling Whether Table Captions Have Table Numbers - <code>numberedTableCaptions</code></a></li>
+<li><a href="#controlling-whether-table-captions-have-table-numbers-numberedtablecaptions">Controlling Whether Table Captions Have Table Numbers - <code>numberedTableCaptions</code></a></li>
+<li><a href="#styling-every-table-caption-defaulttablecaptionclass">Styling Every Table Caption - <code>defaultTableCaptionClass</code></a></li>
 <li><a href="#controlling-whether-table-captions-are-above-or-below-the-table-tablecaptionattop">Controlling Whether Table Captions Are Above Or Below The Table - <code>tableCaptionAtTop</code></a></li>
 <li><a href="#controlling-a-table-captions-height-tablecaptionheight">Controlling A Table Caption&rsquo;s Height - <code>tableCaptionHeight</code></a></li>
 <li><a href="#controlling-table-captions-alignment-tablecaptionalignment">Controlling Table Captions&rsquo; Alignment - <code>tableCaptionAlignment</code></a></li>
@@ -1881,30 +1883,30 @@ There are, however, some optional steps that will unlock further capabilities.</
 <table>
 <thead>
 <tr>
-<th align="left">Package</th>
-<th align="left">PIP Command</th>
-<th align="left">Function</th>
-<th align="left">Mac OS Homebrew Command</th>
+<th style="text-align: left;">Package</th>
+<th style="text-align: left;">PIP Command</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Mac OS Homebrew Command</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left">CairoSVG</td>
-<td align="left"><code>pip3 install cairosvg</code></td>
-<td align="left">SVG graphics support</td>
-<td align="left"><code>brew install cairo</code></td>
+<td style="text-align: left;">CairoSVG</td>
+<td style="text-align: left;"><code>pip3 install cairosvg</code></td>
+<td style="text-align: left;">SVG graphics support</td>
+<td style="text-align: left;"><code>brew install cairo</code></td>
 </tr>
 <tr>
-<td align="left">GraphViz</td>
-<td align="left"><code>pip3 install graphviz</code></td>
-<td align="left">Graphviz / DOT diagrams</td>
-<td align="left"><code>brew install graphviz</code></td>
+<td style="text-align: left;">GraphViz</td>
+<td style="text-align: left;"><code>pip3 install graphviz</code></td>
+<td style="text-align: left;">Graphviz / DOT diagrams</td>
+<td style="text-align: left;"><code>brew install graphviz</code></td>
 </tr>
 <tr>
-<td align="left">latex2mathml</td>
-<td align="left"><code>pip3 install latex2mathml</code></td>
-<td align="left">LaTeX formulae</td>
-<td align="left">Not Applicable</td>
+<td style="text-align: left;">latex2mathml</td>
+<td style="text-align: left;"><code>pip3 install latex2mathml</code></td>
+<td style="text-align: left;">LaTeX formulae</td>
+<td style="text-align: left;">Not Applicable</td>
 </tr>
 </tbody>
 </table>
@@ -1962,649 +1964,655 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 </code></pre>
 <h2 id="change-log">Change Log<a class="headerlink" href="#change-log" title="Permanent link"></a></h2>
+<p><a id="change-log"></a></p>
 <table>
 <thead>
 <tr>
-<th align="left">Level</th>
-<th align="right">Date</th>
-<th align="left">What</th>
+<th style="text-align: left;">Level</th>
+<th style="text-align: right;">Date</th>
+<th style="text-align: left;">What</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left">7.1</td>
-<td align="right">31&nbsp;August&nbsp;2026</td>
-<td align="left"><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/troutrot" title="GitHub User: troutrot">@troutrot</a> added the <a href="#text-language-textlanguage"><code>textLanguage</code></a> metadata item (<a href="https://github.com/MartinPacker/md2pptx/issues/243">Issue 243</a>)&comma; <a href="#inline-maths">Inline LaTeX</a> support (<a href="https://github.com/MartinPacker/md2pptx/issues/242">Issue 242</a>)&comma; and the <a href="#ensuring-a-slides-layout-follows-the-template-usetemplatelayout"><code>useTemplateLayout</code></a> metadata item (<a href="https://github.com/MartinPacker/md2pptx/issues/222">Issue 222</a>).<br/>Added <a href="#dashes-as-bullets-dashesarebullets"><code>dashesAreBullets</code></a> to allow dashes to be used in bulleted lists (per <a href="https://github.com/MartinPacker/md2pptx/issues/240">Issue 240</a>).</td>
+<td style="text-align: left;">7.1.1</td>
+<td style="text-align: right;">22&nbsp;December&nbsp;2026</td>
+<td style="text-align: left;"><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/ADAMAMZAR" title="GitHub User: ADAMAMZAR">@ADAMAMZAR</a> added the <a href="#styling-every-table-caption-defaulttablecaptionclass"><code>DefaultTableCaptionClass</code></a> metadata item - per <a href="https://github.com/MartinPacker/md2pptx/issues/250">Issue 250</a></td>
 </tr>
 <tr>
-<td align="left">7.0</td>
-<td align="right">17&nbsp;August&nbsp;2026</td>
-<td align="left"><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/troutrot" title="GitHub User: troutrot">@troutrot</a> fixed <a href="https://github.com/MartinPacker/md2pptx/issues/231">Issue 231</a> where metadata couldn&rsquo;t contain colons&comma; added <a href="#latex">LaTeX</a> support (<a href="https://github.com/MartinPacker/md2pptx/issues/231">Issue 225</a> and <a href="https://github.com/MartinPacker/md2pptx/issues/233">Issue 233</a>)&comma; and introduced optional &ldquo;on the slide&rdquo; footnotes <a href="https://github.com/MartinPacker/md2pptx/issues/232">Issue 232</a>).<br/>Added a sample post-install script (<a href="https://github.com/MartinPacker/md2pptx/issues/235">Issue 235</a>).<br/><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/ramgao" title="GitHub User: ramgao">@ramgao</a> enhanced the XSL finding logic (<a href="/Users/martinpacker/md2pptx/docs/%5Bhttps%3A/github.com/MartinPacker/md2pptx/issues/237">Issue 237</a>).</td>
+<td style="text-align: left;">7.1</td>
+<td style="text-align: right;">31&nbsp;August&nbsp;2026</td>
+<td style="text-align: left;"><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/troutrot" title="GitHub User: troutrot">@troutrot</a> added the <a href="#text-language-textlanguage"><code>textLanguage</code></a> metadata item (<a href="https://github.com/MartinPacker/md2pptx/issues/243">Issue 243</a>)&comma; <a href="#inline-maths">Inline LaTeX</a> support (<a href="https://github.com/MartinPacker/md2pptx/issues/242">Issue 242</a>)&comma; and the <a href="#ensuring-a-slides-layout-follows-the-template-usetemplatelayout"><code>useTemplateLayout</code></a> metadata item (<a href="https://github.com/MartinPacker/md2pptx/issues/222">Issue 222</a>).<br/>Added <a href="#dashes-as-bullets-dashesarebullets"><code>dashesAreBullets</code></a> to allow dashes to be used in bulleted lists (per <a href="https://github.com/MartinPacker/md2pptx/issues/240">Issue 240</a>).</td>
 </tr>
 <tr>
-<td align="left">6.3.3</td>
-<td align="right">9&nbsp;August&nbsp;2026</td>
-<td align="left">Enhanced slide footers: <a href="https://github.com/MartinPacker/md2pptx/issues/213">Issue 213</a>.<br/><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/maayanmatsliah-tech" title="GitHub User: maayanmatsliah-tech">@maayanmatsliah-tech</a> refactored <code>parseThemeColour</code>: <a href="https://github.com/MartinPacker/md2pptx/issues/214">Issue 214</a>.<br/>Make <code>parseThemeColour</code> handle bad theme colour specification better: <a href="https://github.com/MartinPacker/md2pptx/issues/215">Issue 215</a>.<br/><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/troutrot" title="GitHub User: troutrot">@troutrot</a> fixed Issues <a href="https://github.com/MartinPacker/md2pptx/pull/217">217</a>&comma; <a href="https://github.com/MartinPacker/md2pptx/pull/218">218</a>&comma; <a href="https://github.com/MartinPacker/md2pptx/pull/219">219</a>&comma; and <a href="https://github.com/MartinPacker/md2pptx/issues/221">221</a>/<a href="https://github.com/MartinPacker/md2pptx/pull/223">223</a>.<br/><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/Adichapati" title="GitHub User: Adichapati">@Adichapati</a> fixed <a href="https://github.com/MartinPacker/md2pptx/pull/220">Issue 220</a>.<br>Improved &amp; fixed Abstract Slides (<a href="https://github.com/MartinPacker/md2pptx/pull/229">Issue 229</a>).<br/>Fixed issue <a href="https://github.com/MartinPacker/md2pptx/issues/230">230</a> - Taskpaper issue.<br/><br/><strong>Note:</strong> md2pptx now only supports Python 3.11 or later. A warning message is displayed if your Python version is less than this.</td>
+<td style="text-align: left;">7.0</td>
+<td style="text-align: right;">17&nbsp;August&nbsp;2026</td>
+<td style="text-align: left;"><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/troutrot" title="GitHub User: troutrot">@troutrot</a> fixed <a href="https://github.com/MartinPacker/md2pptx/issues/231">Issue 231</a> where metadata couldn&rsquo;t contain colons&comma; added <a href="#latex">LaTeX</a> support (<a href="https://github.com/MartinPacker/md2pptx/issues/231">Issue 225</a> and <a href="https://github.com/MartinPacker/md2pptx/issues/233">Issue 233</a>)&comma; and introduced optional &ldquo;on the slide&rdquo; footnotes <a href="https://github.com/MartinPacker/md2pptx/issues/232">Issue 232</a>).<br/>Added a sample post-install script (<a href="https://github.com/MartinPacker/md2pptx/issues/235">Issue 235</a>).<br/><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/ramgao" title="GitHub User: ramgao">@ramgao</a> enhanced the XSL finding logic (<a href="/Users/martinpacker/md2pptx/docs/%5Bhttps%3A/github.com/MartinPacker/md2pptx/issues/237">Issue 237</a>).</td>
 </tr>
 <tr>
-<td align="left">6.3.2</td>
-<td align="right">3&nbsp;May&nbsp;2026</td>
-<td align="left"><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/tmchow" title="GitHub User: tmchow">@tmchow</a> fixed <a href="https://github.com/MartinPacker/md2pptx/issues/211">Issue 211</a> where a missing template file would cause termination.</td>
+<td style="text-align: left;">6.3.3</td>
+<td style="text-align: right;">9&nbsp;August&nbsp;2026</td>
+<td style="text-align: left;">Enhanced slide footers: <a href="https://github.com/MartinPacker/md2pptx/issues/213">Issue 213</a>.<br/><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/maayanmatsliah-tech" title="GitHub User: maayanmatsliah-tech">@maayanmatsliah-tech</a> refactored <code>parseThemeColour</code>: <a href="https://github.com/MartinPacker/md2pptx/issues/214">Issue 214</a>.<br/>Make <code>parseThemeColour</code> handle bad theme colour specification better: <a href="https://github.com/MartinPacker/md2pptx/issues/215">Issue 215</a>.<br/><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/troutrot" title="GitHub User: troutrot">@troutrot</a> fixed Issues <a href="https://github.com/MartinPacker/md2pptx/pull/217">217</a>&comma; <a href="https://github.com/MartinPacker/md2pptx/pull/218">218</a>&comma; <a href="https://github.com/MartinPacker/md2pptx/pull/219">219</a>&comma; and <a href="https://github.com/MartinPacker/md2pptx/issues/221">221</a>/<a href="https://github.com/MartinPacker/md2pptx/pull/223">223</a>.<br/><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/Adichapati" title="GitHub User: Adichapati">@Adichapati</a> fixed <a href="https://github.com/MartinPacker/md2pptx/pull/220">Issue 220</a>.<br>Improved &amp; fixed Abstract Slides (<a href="https://github.com/MartinPacker/md2pptx/pull/229">Issue 229</a>).<br/>Fixed issue <a href="https://github.com/MartinPacker/md2pptx/issues/230">230</a> - Taskpaper issue.<br/><br/><strong>Note:</strong> md2pptx now only supports Python 3.11 or later. A warning message is displayed if your Python version is less than this.</td>
 </tr>
 <tr>
-<td align="left">6.3.1</td>
-<td align="right">18&nbsp;April&nbsp;2026</td>
-<td align="left">Fixed crasher in Section Expansion code</td>
+<td style="text-align: left;">6.3.2</td>
+<td style="text-align: right;">3&nbsp;May&nbsp;2026</td>
+<td style="text-align: left;"><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/tmchow" title="GitHub User: tmchow">@tmchow</a> fixed <a href="https://github.com/MartinPacker/md2pptx/issues/211">Issue 211</a> where a missing template file would cause termination.</td>
 </tr>
 <tr>
-<td align="left">6.3</td>
-<td align="right">26&nbsp;March&nbsp;2026</td>
-<td align="left">Introduced <a href="#xml-related-helper-routines">XML-Related Helper routines</a>.</td>
+<td style="text-align: left;">6.3.1</td>
+<td style="text-align: right;">18&nbsp;April&nbsp;2026</td>
+<td style="text-align: left;">Fixed crasher in Section Expansion code</td>
 </tr>
 <tr>
-<td align="left">6.2</td>
-<td align="right">25&nbsp;January&nbsp;2026</td>
-<td align="left">You can now have multiple lists - bulleted or numbered - on a slide. Added <a href="#figure-captions">figure caption</a> support.</td>
+<td style="text-align: left;">6.3</td>
+<td style="text-align: right;">26&nbsp;March&nbsp;2026</td>
+<td style="text-align: left;">Introduced <a href="#xml-related-helper-routines">XML-Related Helper routines</a>.</td>
 </tr>
 <tr>
-<td align="left">6.1.1</td>
-<td align="right">15&nbsp;December&nbsp;2025</td>
-<td align="left">Enhanced table caption support with <a href="#controlling-whether-table-captions-are-above-or-below-the-table-tablecaptionattop">TableCaptionAtTop</a>&comma; <a href="#controlling-a-table-captions-height-tablecaptionheight">Specifying Table Captions&rsquo; Heights</a>&comma; <a href="#controlling-table-captions-alignment-tablecaptionalignment">Specifying Table Captions&rsquo; Alignment</a>.</td>
+<td style="text-align: left;">6.2</td>
+<td style="text-align: right;">25&nbsp;January&nbsp;2026</td>
+<td style="text-align: left;">You can now have multiple lists - bulleted or numbered - on a slide. Added <a href="#figure-captions">figure caption</a> support.</td>
 </tr>
 <tr>
-<td align="left">6.1</td>
-<td align="right">28&nbsp;November&nbsp;2025</td>
-<td align="left">Added support for <a href="#inserting-slides-from-other-presentations">inserting slides from other presentations</a> - using AppleScript. Added support for <a href="#prologue-epilogue-files">ApplesScipt prologue and epilogue files</a>. Incorporated a fix from <a class="magiclink magiclink-github magiclink-mention" href="https://github.com/misaka4e21" title="GitHub User: misaka4e21">@misaka4e21</a>.</td>
+<td style="text-align: left;">6.1.1</td>
+<td style="text-align: right;">15&nbsp;December&nbsp;2025</td>
+<td style="text-align: left;">Enhanced table caption support with <a href="#controlling-whether-table-captions-are-above-or-below-the-table-tablecaptionattop">TableCaptionAtTop</a>&comma; <a href="#controlling-a-table-captions-height-tablecaptionheight">Specifying Table Captions&rsquo; Heights</a>&comma; <a href="#controlling-table-captions-alignment-tablecaptionalignment">Specifying Table Captions&rsquo; Alignment</a>.</td>
 </tr>
 <tr>
-<td align="left">6.0.3</td>
-<td align="right">26&nbsp;October&nbsp;2025</td>
-<td align="left">Added support for <a href="#table-captions">table captions</a>.</td>
+<td style="text-align: left;">6.1</td>
+<td style="text-align: right;">28&nbsp;November&nbsp;2025</td>
+<td style="text-align: left;">Added support for <a href="#inserting-slides-from-other-presentations">inserting slides from other presentations</a> - using AppleScript. Added support for <a href="#prologue-epilogue-files">ApplesScipt prologue and epilogue files</a>. Incorporated a fix from <a class="magiclink magiclink-github magiclink-mention" href="https://github.com/misaka4e21" title="GitHub User: misaka4e21">@misaka4e21</a>.</td>
 </tr>
 <tr>
-<td align="left">6.0.2</td>
-<td align="right">12&nbsp;October&nbsp;2025</td>
-<td align="left"><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/troutrot" title="GitHub User: troutrot">@troutrot</a> fixed <a href="file:///Users/martinpacker/md2pptx/docs/user-guide.html#creating-footnotes">footnotes</a>. Also <a href="#specifying-bold-and-italic-text-colour-with-boldcolour-and-italiccolour"><code>italiccolour</code></a> fixed. <a href="#checklist-related-helper-routines">Checklists</a> now use graphics instead of weird characters.</td>
+<td style="text-align: left;">6.0.3</td>
+<td style="text-align: right;">26&nbsp;October&nbsp;2025</td>
+<td style="text-align: left;">Added support for <a href="#table-captions">table captions</a>.</td>
 </tr>
 <tr>
-<td align="left">6.0.1</td>
-<td align="right">13&nbsp;September&nbsp;2025</td>
-<td align="left">Tweaked the ability to <a href="#postprocessing-the-presentation-with-scripting">generate and run AppleScript</a> to add an additional <code>activate</code> step and added some blank lines in the generated script.<br/>Added &ldquo;Maybe&rdquo; and &ldquo;Partial&rdquo; to checklists&comma; plus some synonyms.</td>
+<td style="text-align: left;">6.0.2</td>
+<td style="text-align: right;">12&nbsp;October&nbsp;2025</td>
+<td style="text-align: left;"><a class="magiclink magiclink-github magiclink-mention" href="https://github.com/troutrot" title="GitHub User: troutrot">@troutrot</a> fixed <a href="file:///Users/martinpacker/md2pptx/docs/user-guide.html#creating-footnotes">footnotes</a>. Also <a href="#specifying-bold-and-italic-text-colour-with-boldcolour-and-italiccolour"><code>italiccolour</code></a> fixed. <a href="#checklist-related-helper-routines">Checklists</a> now use graphics instead of weird characters.</td>
 </tr>
 <tr>
-<td align="left">6.0</td>
-<td align="right">29&nbsp;August&nbsp;2025</td>
-<td align="left">Added the ability to <a href="#postprocessing-the-presentation-with-scripting">generate and run AppleScript</a>.</td>
+<td style="text-align: left;">6.0.1</td>
+<td style="text-align: right;">13&nbsp;September&nbsp;2025</td>
+<td style="text-align: left;">Tweaked the ability to <a href="#postprocessing-the-presentation-with-scripting">generate and run AppleScript</a> to add an additional <code>activate</code> step and added some blank lines in the generated script.<br/>Added &ldquo;Maybe&rdquo; and &ldquo;Partial&rdquo; to checklists&comma; plus some synonyms.</td>
 </tr>
 <tr>
-<td align="left">5.4.5</td>
-<td align="right">20&nbsp;August&nbsp;2025</td>
-<td align="left">Added the ability to shade a table cell with <a href="#associating-a-class-name-with-table-cell-shading-with-style-cellcolor"><code>style.cellcolor</code></a>.</td>
+<td style="text-align: left;">6.0</td>
+<td style="text-align: right;">29&nbsp;August&nbsp;2025</td>
+<td style="text-align: left;">Added the ability to <a href="#postprocessing-the-presentation-with-scripting">generate and run AppleScript</a>.</td>
 </tr>
 <tr>
-<td align="left">5.4.4</td>
-<td align="right">13&nbsp;July&nbsp;2025</td>
-<td align="left">Bugfix: Image loaded without JPEG file extension wasn&rsquo;t recognise as a JPEG</td>
+<td style="text-align: left;">5.4.5</td>
+<td style="text-align: right;">20&nbsp;August&nbsp;2025</td>
+<td style="text-align: left;">Added the ability to shade a table cell with <a href="#associating-a-class-name-with-table-cell-shading-with-style-cellcolor"><code>style.cellcolor</code></a>.</td>
 </tr>
 <tr>
-<td align="left">5.4.3</td>
-<td align="right">14&nbsp;April&nbsp;2025</td>
-<td align="left">Bugfixes: <a href="#using-html-%3Cspan%3E-elements-with-style">span style</a> issues. Moved <code>setHighlight</code> into paragraph.py.</td>
+<td style="text-align: left;">5.4.4</td>
+<td style="text-align: right;">13&nbsp;July&nbsp;2025</td>
+<td style="text-align: left;">Bugfix: Image loaded without JPEG file extension wasn&rsquo;t recognise as a JPEG</td>
 </tr>
 <tr>
-<td align="left">5.4.2</td>
-<td align="right">12&nbsp;April&nbsp;2025</td>
-<td align="left">Bugfixes: Codepoint 236 was trashed. Editing error in footnote font size handling. Shell script for building documentation.</td>
+<td style="text-align: left;">5.4.3</td>
+<td style="text-align: right;">14&nbsp;April&nbsp;2025</td>
+<td style="text-align: left;">Bugfixes: <a href="#using-html-%3Cspan%3E-elements-with-style">span style</a> issues. Moved <code>setHighlight</code> into paragraph.py.</td>
 </tr>
 <tr>
-<td align="left">5.4.1</td>
-<td align="right">8&nbsp;March&nbsp;2025</td>
-<td align="left">Bugfix: indirectAnchors should&rsquo;ve been a global</td>
+<td style="text-align: left;">5.4.2</td>
+<td style="text-align: right;">12&nbsp;April&nbsp;2025</td>
+<td style="text-align: left;">Bugfixes: Codepoint 236 was trashed. Editing error in footnote font size handling. Shell script for building documentation.</td>
 </tr>
 <tr>
-<td align="left">5.4</td>
-<td align="right">23&nbsp;February&nbsp;2025</td>
-<td align="left">Added the ability to run Python code from named files in <a href="#running-inline-python"><code>run-python</code></a>. Added <a href="#python-exit-routines">3 exit routine points</a> where user Python code can run.</td>
+<td style="text-align: left;">5.4.1</td>
+<td style="text-align: right;">8&nbsp;March&nbsp;2025</td>
+<td style="text-align: left;">Bugfix: indirectAnchors should&rsquo;ve been a global</td>
 </tr>
 <tr>
-<td align="left">5.3.1</td>
-<td align="right">16&nbsp;February&nbsp;2025</td>
-<td align="left">Added a double-headed arrow&comma; an oval&comma; double lines&comma; and line widths to <a href="#annotations-related-helper-routines">Annotations</a>. Added optional drop shadows for tables with <a href="#controlling-whether-tables-have-drop-shadows-tableshadow"><code>tableShadow</code></a>.</td>
+<td style="text-align: left;">5.4</td>
+<td style="text-align: right;">23&nbsp;February&nbsp;2025</td>
+<td style="text-align: left;">Added the ability to run Python code from named files in <a href="#running-inline-python"><code>run-python</code></a>. Added <a href="#python-exit-routines">3 exit routine points</a> where user Python code can run.</td>
 </tr>
 <tr>
-<td align="left">5.3</td>
-<td align="right">11&nbsp;February&nbsp;2025</td>
-<td align="left">Added <a href="#annotations-related-helper-routines">Annotations</a> to <a href="#running-inline-python"><code>run-python</code></a>.</td>
+<td style="text-align: left;">5.3.1</td>
+<td style="text-align: right;">16&nbsp;February&nbsp;2025</td>
+<td style="text-align: left;">Added a double-headed arrow&comma; an oval&comma; double lines&comma; and line widths to <a href="#annotations-related-helper-routines">Annotations</a>. Added optional drop shadows for tables with <a href="#controlling-whether-tables-have-drop-shadows-tableshadow"><code>tableShadow</code></a>.</td>
 </tr>
 <tr>
-<td align="left">5.2.2</td>
-<td align="right">31&nbsp;December&nbsp;2024</td>
-<td align="left"><a href="#checklist-related-helper-routines">Checklist</a> items can be richer&comma; for example using <code>&lt;span&gt;</code> elements.</td>
+<td style="text-align: left;">5.3</td>
+<td style="text-align: right;">11&nbsp;February&nbsp;2025</td>
+<td style="text-align: left;">Added <a href="#annotations-related-helper-routines">Annotations</a> to <a href="#running-inline-python"><code>run-python</code></a>.</td>
 </tr>
 <tr>
-<td align="left">5.2.1</td>
-<td align="right">23&nbsp;November&nbsp;2024</td>
-<td align="left"><a href="#checklist-related-helper-routines">Checklist</a> items can be optionally coloured red or green&comma; according to status.</td>
+<td style="text-align: left;">5.2.2</td>
+<td style="text-align: right;">31&nbsp;December&nbsp;2024</td>
+<td style="text-align: left;"><a href="#checklist-related-helper-routines">Checklist</a> items can be richer&comma; for example using <code>&lt;span&gt;</code> elements.</td>
 </tr>
 <tr>
-<td align="left">5.2</td>
-<td align="right">18&nbsp;November&nbsp;2024</td>
-<td align="left">Fixed symbol resolution in footers. Tweaked <a href="#runpythonensuretextbox"><code>RunPython.ensureTextbox</code></a>. Added <a href="#runpythonremovebullet"><code>RunPython.removeBullet</code></a>&comma; <a href="#runpythonremovebullets"><code>RunPython.removeBullets</code></a>&comma; and <a href="#runpythonremoveselectedbullets"><code>RunPython.removeSelectedBullets</code></a>. <a href="#checklist-related-helper-routines">Checklist</a> items can be indented.</td>
+<td style="text-align: left;">5.2.1</td>
+<td style="text-align: right;">23&nbsp;November&nbsp;2024</td>
+<td style="text-align: left;"><a href="#checklist-related-helper-routines">Checklist</a> items can be optionally coloured red or green&comma; according to status.</td>
 </tr>
 <tr>
-<td align="left">5.1</td>
-<td align="right">26&nbsp;August&nbsp;2024</td>
-<td align="left">Fixed failed <code>html</code> import for <a href="#numeric-character-references">Numeric Character References</a>.<br/>Added Python functions for <a href="#checklist-related-helper-routines">checklist creation</a>.</td>
+<td style="text-align: left;">5.2</td>
+<td style="text-align: right;">18&nbsp;November&nbsp;2024</td>
+<td style="text-align: left;">Fixed symbol resolution in footers. Tweaked <a href="#runpythonensuretextbox"><code>RunPython.ensureTextbox</code></a>. Added <a href="#runpythonremovebullet"><code>RunPython.removeBullet</code></a>&comma; <a href="#runpythonremovebullets"><code>RunPython.removeBullets</code></a>&comma; and <a href="#runpythonremoveselectedbullets"><code>RunPython.removeSelectedBullets</code></a>. <a href="#checklist-related-helper-routines">Checklist</a> items can be indented.</td>
 </tr>
 <tr>
-<td align="left">5.0.2</td>
-<td align="right">26&nbsp;July&nbsp;2024</td>
-<td align="left">Added optional <code>columns</code> parameter to <a href="#runpythonmakechartdata"><code>RunPython.makeChartData</code></a>.<br/>Added <a href="#runpythonfilterrows"><code>RunPython.filterRows</code></a> and <a href="#runpythontransposearray"><code>RunPython.transposeArray</code></a> support.<br/>Specified &lsquo;UTF-8&rsquo; on file read.</td>
+<td style="text-align: left;">5.1</td>
+<td style="text-align: right;">26&nbsp;August&nbsp;2024</td>
+<td style="text-align: left;">Fixed failed <code>html</code> import for <a href="#numeric-character-references">Numeric Character References</a>.<br/>Added Python functions for <a href="#checklist-related-helper-routines">checklist creation</a>.</td>
 </tr>
 <tr>
-<td align="left">5.0.1</td>
-<td align="right">14&nbsp;July&nbsp;2024</td>
-<td align="left">Added <a href="#runpythonaligntablecelltext"><code>RunPython.alignTableCellText</code></a> and <a href="#runpythonmakedrawnshape"><code>RunPython.makeDrawnShape</code></a>support.</td>
+<td style="text-align: left;">5.0.2</td>
+<td style="text-align: right;">26&nbsp;July&nbsp;2024</td>
+<td style="text-align: left;">Added optional <code>columns</code> parameter to <a href="#runpythonmakechartdata"><code>RunPython.makeChartData</code></a>.<br/>Added <a href="#runpythonfilterrows"><code>RunPython.filterRows</code></a> and <a href="#runpythontransposearray"><code>RunPython.transposeArray</code></a> support.<br/>Specified &lsquo;UTF-8&rsquo; on file read.</td>
 </tr>
 <tr>
-<td align="left">5.0</td>
-<td align="right">7&nbsp;July&nbsp;2024</td>
-<td align="left">Added <a href="#running-inline-python"><code>run-python</code></a> support.</td>
+<td style="text-align: left;">5.0.1</td>
+<td style="text-align: right;">14&nbsp;July&nbsp;2024</td>
+<td style="text-align: left;">Added <a href="#runpythonaligntablecelltext"><code>RunPython.alignTableCellText</code></a> and <a href="#runpythonmakedrawnshape"><code>RunPython.makeDrawnShape</code></a>support.</td>
 </tr>
 <tr>
-<td align="left">4.6.1</td>
-<td align="right">1&nbsp;July&nbsp;2024</td>
-<td align="left">Fixed breakage in <code>hidden</code>.</td>
+<td style="text-align: left;">5.0</td>
+<td style="text-align: right;">7&nbsp;July&nbsp;2024</td>
+<td style="text-align: left;">Added <a href="#running-inline-python"><code>run-python</code></a> support.</td>
 </tr>
 <tr>
-<td align="left">4.6</td>
-<td align="right">30&nbsp;June&nbsp;2024</td>
-<td align="left">Use Unicode noncharacters instead of high 8-bit characters for markers.<br/>Added <code>hidden</code><a href="#hiding-slides-hidden">metadata</a> and <a href="#hidden-dynamic">dynamic metadata</a> item.</td>
+<td style="text-align: left;">4.6.1</td>
+<td style="text-align: right;">1&nbsp;July&nbsp;2024</td>
+<td style="text-align: left;">Fixed breakage in <code>hidden</code>.</td>
 </tr>
 <tr>
-<td align="left">4.5</td>
-<td align="right">16&nbsp;June&nbsp;2024</td>
-<td align="left">Support for <code>fontsize</code> in <a href="#using-html-span-elements-to-specify-text-effects">styling</a>.</td>
+<td style="text-align: left;">4.6</td>
+<td style="text-align: right;">30&nbsp;June&nbsp;2024</td>
+<td style="text-align: left;">Use Unicode noncharacters instead of high 8-bit characters for markers.<br/>Added <code>hidden</code><a href="#hiding-slides-hidden">metadata</a> and <a href="#hidden-dynamic">dynamic metadata</a> item.</td>
 </tr>
 <tr>
-<td align="left">4.4</td>
-<td align="right">6&nbsp;May&nbsp;2024</td>
-<td align="left">Support for Python 3.12 and 3.13 (tested with alphas 5 &amp; 6). <code>imghdr</code> package is no longer used to guess graphics file types.</td>
+<td style="text-align: left;">4.5</td>
+<td style="text-align: right;">16&nbsp;June&nbsp;2024</td>
+<td style="text-align: left;">Support for <code>fontsize</code> in <a href="#using-html-span-elements-to-specify-text-effects">styling</a>.</td>
 </tr>
 <tr>
-<td align="left">4.3.3</td>
-<td align="right">20&nbsp;January&nbsp;2024</td>
-<td align="left">Cards can now have audio where a graphic might be. Also media can have a &ldquo;poster&rdquo; image for when the media isn&rsquo;t playing. See <a href="#card-graphics-video-audio">Card Graphics&comma; Video&comma; &amp; Audio</a>.</td>
+<td style="text-align: left;">4.4</td>
+<td style="text-align: right;">6&nbsp;May&nbsp;2024</td>
+<td style="text-align: left;">Support for Python 3.12 and 3.13 (tested with alphas 5 &amp; 6). <code>imghdr</code> package is no longer used to guess graphics file types.</td>
 </tr>
 <tr>
-<td align="left">4.3.2</td>
-<td align="right">17&nbsp;January&nbsp;2024</td>
-<td align="left">Cards can now have a video where a graphic might be. See <a href="#card-graphics-video-audio">Card Graphics&comma; Video&comma; &amp; Audio</a>.</td>
+<td style="text-align: left;">4.3.3</td>
+<td style="text-align: right;">20&nbsp;January&nbsp;2024</td>
+<td style="text-align: left;">Cards can now have audio where a graphic might be. Also media can have a &ldquo;poster&rdquo; image for when the media isn&rsquo;t playing. See <a href="#card-graphics-video-audio">Card Graphics&comma; Video&comma; &amp; Audio</a>.</td>
 </tr>
 <tr>
-<td align="left">4.3.1</td>
-<td align="right">13&nbsp;January&nbsp;2024</td>
-<td align="left">Card graphics are now clickable and can have tooltips. They can also use <code>data:</code> URL&rsquo;s.</td>
+<td style="text-align: left;">4.3.2</td>
+<td style="text-align: right;">17&nbsp;January&nbsp;2024</td>
+<td style="text-align: left;">Cards can now have a video where a graphic might be. See <a href="#card-graphics-video-audio">Card Graphics&comma; Video&comma; &amp; Audio</a>.</td>
 </tr>
 <tr>
-<td align="left">4.3</td>
-<td align="right">3&nbsp;January&nbsp;2024</td>
-<td align="left">Added <a href="#card-graphics-video-audio">card graphics</a> support and <a href="#card-graphic-positioning-cardgraphicposition"><code>CardGraphicPosition</code></a>&comma; <a href="#card-graphic-size-cardgraphicsize"><code>CardGraphicSize</code></a>&comma; and <a href="#card-graphic-padding-cardgraphicpadding"><code>CardGraphicPadding</code></a>.</td>
+<td style="text-align: left;">4.3.1</td>
+<td style="text-align: right;">13&nbsp;January&nbsp;2024</td>
+<td style="text-align: left;">Card graphics are now clickable and can have tooltips. They can also use <code>data:</code> URL&rsquo;s.</td>
 </tr>
 <tr>
-<td align="left">4.2.1</td>
-<td align="right">28&nbsp;December&nbsp;2023</td>
-<td align="left">Made <a href="#specifying-slide-background-images-with-backgroundimage"><code>backgroundImage</code></a> create <strong>real</strong> slide backgrounds.</td>
+<td style="text-align: left;">4.3</td>
+<td style="text-align: right;">3&nbsp;January&nbsp;2024</td>
+<td style="text-align: left;">Added <a href="#card-graphics-video-audio">card graphics</a> support and <a href="#card-graphic-positioning-cardgraphicposition"><code>CardGraphicPosition</code></a>&comma; <a href="#card-graphic-size-cardgraphicsize"><code>CardGraphicSize</code></a>&comma; and <a href="#card-graphic-padding-cardgraphicpadding"><code>CardGraphicPadding</code></a>.</td>
 </tr>
 <tr>
-<td align="left">4.2</td>
-<td align="right">27&nbsp;December&nbsp;2023</td>
-<td align="left">Added background image support using <a href="#specifying-slide-background-images-with-backgroundimage"><code>backgroundImage</code></a>.</td>
+<td style="text-align: left;">4.2.1</td>
+<td style="text-align: right;">28&nbsp;December&nbsp;2023</td>
+<td style="text-align: left;">Made <a href="#specifying-slide-background-images-with-backgroundimage"><code>backgroundImage</code></a> create <strong>real</strong> slide backgrounds.</td>
 </tr>
 <tr>
-<td align="left">4.1.2</td>
-<td align="right">11&nbsp;July&nbsp;2023</td>
-<td align="left">Fixed two bugs: Using <code>&lt;sub&gt;</code> &amp; <code>&lt;sup&gt;</code> causes a crash. Also <a href="#card-slides">Card Slides</a> cause a crash.</td>
+<td style="text-align: left;">4.2</td>
+<td style="text-align: right;">27&nbsp;December&nbsp;2023</td>
+<td style="text-align: left;">Added background image support using <a href="#specifying-slide-background-images-with-backgroundimage"><code>backgroundImage</code></a>.</td>
 </tr>
 <tr>
-<td align="left">4.1.1</td>
-<td align="right">10&nbsp;July&nbsp;2023</td>
-<td align="left">Added <a href="#specifying-slide-number-font-size-with-numbersfontsize"><code>numbersFontSize</code></a> and <a href="#specifying-footer-font-size-with-footerfontsize"><code>footerFontSize</code></a>.</td>
+<td style="text-align: left;">4.1.2</td>
+<td style="text-align: right;">11&nbsp;July&nbsp;2023</td>
+<td style="text-align: left;">Fixed two bugs: Using <code>&lt;sub&gt;</code> &amp; <code>&lt;sup&gt;</code> causes a crash. Also <a href="#card-slides">Card Slides</a> cause a crash.</td>
 </tr>
 <tr>
-<td align="left">4.1</td>
-<td align="right">28&nbsp;April&nbsp;2023</td>
-<td align="left">Added <a href="#funnel-labels-position-funnellabelsposition"><code>funnelLabelsPosition</code></a> and <a href="#funnel-orientation-funnelwidest"><code>funnelWidest</code></a>. Added <a href="#card-title-background-colours-cardtitlebackground"><code>cardTitleBackground</code></a>. Added quotation mark related <a href="#html-entity-references">HTML entity references</a>.</td>
+<td style="text-align: left;">4.1.1</td>
+<td style="text-align: right;">10&nbsp;July&nbsp;2023</td>
+<td style="text-align: left;">Added <a href="#specifying-slide-number-font-size-with-numbersfontsize"><code>numbersFontSize</code></a> and <a href="#specifying-footer-font-size-with-footerfontsize"><code>footerFontSize</code></a>.</td>
 </tr>
 <tr>
-<td align="left">4.0</td>
-<td align="right">7&nbsp;April&nbsp;2023</td>
-<td align="left">Added <a href="#funnels">Funnel</a> support. <a href="#card-background-colour-cardcolour"><code>CardColour</code></a> can now be pluralised: <code>CardColors</code> or <code>CardColours</code>.</td>
+<td style="text-align: left;">4.1</td>
+<td style="text-align: right;">28&nbsp;April&nbsp;2023</td>
+<td style="text-align: left;">Added <a href="#funnel-labels-position-funnellabelsposition"><code>funnelLabelsPosition</code></a> and <a href="#funnel-orientation-funnelwidest"><code>funnelWidest</code></a>. Added <a href="#card-title-background-colours-cardtitlebackground"><code>cardTitleBackground</code></a>. Added quotation mark related <a href="#html-entity-references">HTML entity references</a>.</td>
 </tr>
 <tr>
-<td align="left">3.7</td>
-<td align="right">26&nbsp;March&nbsp;2023</td>
-<td align="left">Added <a href="#card-divider-colour-carddividercolour"><code>cardDividerColour</code></a>. Most colours now RGB or Theme Colour (documented in <a href="#specifying-colours">Specifying Colours</a>).</td>
+<td style="text-align: left;">4.0</td>
+<td style="text-align: right;">7&nbsp;April&nbsp;2023</td>
+<td style="text-align: left;">Added <a href="#funnels">Funnel</a> support. <a href="#card-background-colour-cardcolour"><code>CardColour</code></a> can now be pluralised: <code>CardColors</code> or <code>CardColours</code>.</td>
 </tr>
 <tr>
-<td align="left">3.6</td>
-<td align="right">18&nbsp;March&nbsp;2023</td>
-<td align="left">Added <a href="#card-title-colour-cardtitlecolour"><code>cardTitleColour</code></a> &amp; <code>line</code> for <a href="#card-shape-cardshape"><code>cardshape</code></a>. Allow multiple colours for <a href="#card-background-colour-cardcolour"><code>cardColour</code></a>.</td>
+<td style="text-align: left;">3.7</td>
+<td style="text-align: right;">26&nbsp;March&nbsp;2023</td>
+<td style="text-align: left;">Added <a href="#card-divider-colour-carddividercolour"><code>cardDividerColour</code></a>. Most colours now RGB or Theme Colour (documented in <a href="#specifying-colours">Specifying Colours</a>).</td>
 </tr>
 <tr>
-<td align="left">3.5.2</td>
-<td align="right">14&nbsp;March&nbsp;2023</td>
-<td align="left">Added <a href="#page-title-alignment-pagetitlealign"><code>pageTitleAlign</code></a> - for content page title alignment.</td>
+<td style="text-align: left;">3.6</td>
+<td style="text-align: right;">18&nbsp;March&nbsp;2023</td>
+<td style="text-align: left;">Added <a href="#card-title-colour-cardtitlecolour"><code>cardTitleColour</code></a> &amp; <code>line</code> for <a href="#card-shape-cardshape"><code>cardshape</code></a>. Allow multiple colours for <a href="#card-background-colour-cardcolour"><code>cardColour</code></a>.</td>
 </tr>
 <tr>
-<td align="left">3.5.1</td>
-<td align="right">3&nbsp;March&nbsp;2023</td>
-<td align="left"><a href="#page-subtitle-size-pagesubtitlesize"><code>pageSubtitleSize</code></a> supports <code>same</code> meaning &ldquo;same font size as first line&rdquo;.</td>
+<td style="text-align: left;">3.5.2</td>
+<td style="text-align: right;">14&nbsp;March&nbsp;2023</td>
+<td style="text-align: left;">Added <a href="#page-title-alignment-pagetitlealign"><code>pageTitleAlign</code></a> - for content page title alignment.</td>
 </tr>
 <tr>
-<td align="left">3.5.1</td>
-<td align="right">25&nbsp;February&nbsp;2023</td>
-<td align="left">Added support for separately scaling second and subsequent slide title lines - with <a href="#page-subtitle-size-pagesubtitlesize"><code>pageSubtitleSize</code></a>.</td>
+<td style="text-align: left;">3.5.1</td>
+<td style="text-align: right;">3&nbsp;March&nbsp;2023</td>
+<td style="text-align: left;"><a href="#page-subtitle-size-pagesubtitlesize"><code>pageSubtitleSize</code></a> supports <code>same</code> meaning &ldquo;same font size as first line&rdquo;.</td>
 </tr>
 <tr>
-<td align="left">3.5</td>
-<td align="right">18&nbsp;February&nbsp;2023</td>
-<td align="left">Added support for GraphViz .dot file rendering within triple backticks</td>
+<td style="text-align: left;">3.5.1</td>
+<td style="text-align: right;">25&nbsp;February&nbsp;2023</td>
+<td style="text-align: left;">Added support for separately scaling second and subsequent slide title lines - with <a href="#page-subtitle-size-pagesubtitlesize"><code>pageSubtitleSize</code></a>.</td>
 </tr>
 <tr>
-<td align="left">3.4.1</td>
-<td align="right">23&nbsp;October&nbsp;2022</td>
-<td align="left">Added support for a few more <a href="#slide-transitions-transition">slide transitions</a>: <code>wipe</code>&comma; <code>vortex</code>&comma; <code>fracture</code>&comma; <code>split</code>&comma; and <code>push</code>.</td>
+<td style="text-align: left;">3.5</td>
+<td style="text-align: right;">18&nbsp;February&nbsp;2023</td>
+<td style="text-align: left;">Added support for GraphViz .dot file rendering within triple backticks</td>
 </tr>
 <tr>
-<td align="left">3.4</td>
-<td align="right">16&nbsp;October&nbsp;2022</td>
-<td align="left">Added support for a small number of <a href="#slide-transitions-transition">slide transitions</a>.</td>
+<td style="text-align: left;">3.4.1</td>
+<td style="text-align: right;">23&nbsp;October&nbsp;2022</td>
+<td style="text-align: left;">Added support for a few more <a href="#slide-transitions-transition">slide transitions</a>: <code>wipe</code>&comma; <code>vortex</code>&comma; <code>fracture</code>&comma; <code>split</code>&comma; and <code>push</code>.</td>
 </tr>
 <tr>
-<td align="left">3.3.3</td>
-<td align="right">8&nbsp;October&nbsp;2022</td>
-<td align="left">Fixed bug where coding a MultiMarkdown style heading ID deleted the text to the right. Noted outbound links from headings are a <a href="#deviations-from-standard-markdown">deviation from standard Markdown</a>.</td>
+<td style="text-align: left;">3.4</td>
+<td style="text-align: right;">16&nbsp;October&nbsp;2022</td>
+<td style="text-align: left;">Added support for a small number of <a href="#slide-transitions-transition">slide transitions</a>.</td>
 </tr>
 <tr>
-<td align="left">3.3.2</td>
-<td align="right">6&nbsp;September&nbsp;2022</td>
-<td align="left">Fixed bug where expanding sections crashed md2pptx. Clarified supported section name characters. See <a href="#make-expandable-sections-sectionsexpand">sectionsExpand</a>.</td>
+<td style="text-align: left;">3.3.3</td>
+<td style="text-align: right;">8&nbsp;October&nbsp;2022</td>
+<td style="text-align: left;">Fixed bug where coding a MultiMarkdown style heading ID deleted the text to the right. Noted outbound links from headings are a <a href="#deviations-from-standard-markdown">deviation from standard Markdown</a>.</td>
 </tr>
 <tr>
-<td align="left">3.3.1</td>
-<td align="right">3&nbsp;September&nbsp;2022</td>
-<td align="left"><a href="#processing-summary">Processing Summary</a> slide can have up to 5 column pairs. <code>&lt;span class=&gt;</code> matching lower cased.</td>
+<td style="text-align: left;">3.3.2</td>
+<td style="text-align: right;">6&nbsp;September&nbsp;2022</td>
+<td style="text-align: left;">Fixed bug where expanding sections crashed md2pptx. Clarified supported section name characters. See <a href="#make-expandable-sections-sectionsexpand">sectionsExpand</a>.</td>
 </tr>
 <tr>
-<td align="left">3.3</td>
-<td align="right">9&nbsp;August&nbsp;2022</td>
-<td align="left">Added <a href="#make-expandable-sections-sectionsexpand">sectionsExpand</a> to enable sections to expand and contract.</td>
+<td style="text-align: left;">3.3.1</td>
+<td style="text-align: right;">3&nbsp;September&nbsp;2022</td>
+<td style="text-align: left;"><a href="#processing-summary">Processing Summary</a> slide can have up to 5 column pairs. <code>&lt;span class=&gt;</code> matching lower cased.</td>
 </tr>
 <tr>
-<td align="left">3.2.2</td>
-<td align="right">10&nbsp;June&nbsp;2022</td>
-<td align="left">Enhanced <a href="#footer-flexibility">custom footer text</a> with presentation title and subtitle. Added specifying individual lines from these and section titles. Handle <code>&lt;br/&gt;</code>.</td>
+<td style="text-align: left;">3.3</td>
+<td style="text-align: right;">9&nbsp;August&nbsp;2022</td>
+<td style="text-align: left;">Added <a href="#make-expandable-sections-sectionsexpand">sectionsExpand</a> to enable sections to expand and contract.</td>
 </tr>
 <tr>
-<td align="left">3.2.1</td>
-<td align="right">8&nbsp;June&nbsp;2022</td>
-<td align="left">Added <a href="#presentation-title-size-prestitlesize">presTitleSize</a> and <a href="#presentation-subtitle-size-pressubtitlesize">presSubtitleSize</a>.</td>
+<td style="text-align: left;">3.2.2</td>
+<td style="text-align: right;">10&nbsp;June&nbsp;2022</td>
+<td style="text-align: left;">Enhanced <a href="#footer-flexibility">custom footer text</a> with presentation title and subtitle. Added specifying individual lines from these and section titles. Handle <code>&lt;br/&gt;</code>.</td>
 </tr>
 <tr>
-<td align="left">3.2</td>
-<td align="right">22&nbsp;May&nbsp;2022</td>
-<td align="left">Clearing the Processing Summary slide no longer removes Action Button objects. <a href="#specifying-footer-text">Pseudo-footers can be created</a>.</td>
+<td style="text-align: left;">3.2.1</td>
+<td style="text-align: right;">8&nbsp;June&nbsp;2022</td>
+<td style="text-align: left;">Added <a href="#presentation-title-size-prestitlesize">presTitleSize</a> and <a href="#presentation-subtitle-size-pressubtitlesize">presSubtitleSize</a>.</td>
 </tr>
 <tr>
-<td align="left">3.1</td>
-<td align="right">27&nbsp;April&nbsp;2022</td>
-<td align="left">Added support for <a href="#invoking-a-vba-macro">VBA macro invocation</a> via <code>ppaction://macro?name=</code> syntax</td>
+<td style="text-align: left;">3.2</td>
+<td style="text-align: right;">22&nbsp;May&nbsp;2022</td>
+<td style="text-align: left;">Clearing the Processing Summary slide no longer removes Action Button objects. <a href="#specifying-footer-text">Pseudo-footers can be created</a>.</td>
 </tr>
 <tr>
-<td align="left">3.0.1</td>
-<td align="right">15&nbsp;April&nbsp;2022</td>
-<td align="left">Improved error handling for embedding graphics&comma; video&comma; and audio from the web. Documented <a href="#graphics-video-and-audio-slides">here</a>.</td>
+<td style="text-align: left;">3.1</td>
+<td style="text-align: right;">27&nbsp;April&nbsp;2022</td>
+<td style="text-align: left;">Added support for <a href="#invoking-a-vba-macro">VBA macro invocation</a> via <code>ppaction://macro?name=</code> syntax</td>
 </tr>
 <tr>
-<td align="left">3.0</td>
-<td align="right">11&nbsp;April&nbsp;2022</td>
-<td align="left">Added <code>&lt;video&gt;</code> and <code>&lt;audio&gt;</code> element support&comma; described <a href="#video-and-audio-slides">here</a>. Added some links to the Change Log.</td>
+<td style="text-align: left;">3.0.1</td>
+<td style="text-align: right;">15&nbsp;April&nbsp;2022</td>
+<td style="text-align: left;">Improved error handling for embedding graphics&comma; video&comma; and audio from the web. Documented <a href="#graphics-video-and-audio-slides">here</a>.</td>
 </tr>
 <tr>
-<td align="left">2.6.1</td>
-<td align="right">19&nbsp;March&nbsp;2022</td>
-<td align="left">Added <a href="#adjusting-table-heading-font-size-with-tableheadingsize">tableHeadingSize</a> and fixed bug with cell spanning more than 2 columns.</td>
+<td style="text-align: left;">3.0</td>
+<td style="text-align: right;">11&nbsp;April&nbsp;2022</td>
+<td style="text-align: left;">Added <code>&lt;video&gt;</code> and <code>&lt;audio&gt;</code> element support&comma; described <a href="#video-and-audio-slides">here</a>. Added some links to the Change Log.</td>
 </tr>
 <tr>
-<td align="left">2.6</td>
-<td align="right">18&nbsp;March&nbsp;2022</td>
-<td align="left">Support <a href="#multicolumn-table-cells">multi-column table cells</a> - complying with the MultiMarkdown spec. Added <a href="#deleting-the-first-(processing-summary)-slide-with-deletefirstslide"><code>deleteFirstSlide</code></a>.</td>
+<td style="text-align: left;">2.6.1</td>
+<td style="text-align: right;">19&nbsp;March&nbsp;2022</td>
+<td style="text-align: left;">Added <a href="#adjusting-table-heading-font-size-with-tableheadingsize">tableHeadingSize</a> and fixed bug with cell spanning more than 2 columns.</td>
 </tr>
 <tr>
-<td align="left">2.5.5</td>
-<td align="right">5&nbsp;March&nbsp;2022</td>
-<td align="left">Make <a href="#tablemargin-dynamic"><code>tableMargin</code></a>&comma; <a href="#marginbase-dynamic"><code>marginBase</code></a>&comma; and <a href="#numbersheight-dynamic"><code>numbersHeight</code></a> dynamically settable.</td>
+<td style="text-align: left;">2.6</td>
+<td style="text-align: right;">18&nbsp;March&nbsp;2022</td>
+<td style="text-align: left;">Support <a href="#multicolumn-table-cells">multi-column table cells</a> - complying with the MultiMarkdown spec. Added <a href="#deleting-the-first-(processing-summary)-slide-with-deletefirstslide"><code>deleteFirstSlide</code></a>.</td>
 </tr>
 <tr>
-<td align="left">2.5.4</td>
-<td align="right">3&nbsp;March&nbsp;2022</td>
-<td align="left">Where possible use <code>Content-Type</code> HTTP header to determine graphics file type when fetched from the web.</td>
+<td style="text-align: left;">2.5.5</td>
+<td style="text-align: right;">5&nbsp;March&nbsp;2022</td>
+<td style="text-align: left;">Make <a href="#tablemargin-dynamic"><code>tableMargin</code></a>&comma; <a href="#marginbase-dynamic"><code>marginBase</code></a>&comma; and <a href="#numbersheight-dynamic"><code>numbersHeight</code></a> dynamically settable.</td>
 </tr>
 <tr>
-<td align="left">2.5.3</td>
-<td align="right">1&nbsp;March&nbsp;2022</td>
-<td align="left">Added exception handling when creating temporary file. Also when retrieving files from a URL.</td>
+<td style="text-align: left;">2.5.4</td>
+<td style="text-align: right;">3&nbsp;March&nbsp;2022</td>
+<td style="text-align: left;">Where possible use <code>Content-Type</code> HTTP header to determine graphics file type when fetched from the web.</td>
 </tr>
 <tr>
-<td align="left">2.5.2</td>
-<td align="right">27&nbsp;February&nbsp;2022</td>
-<td align="left">Added <a href="#specifying-where-temporary-files-are-stored-with-tempdir"><code>tempDir</code></a> to specify where temporary files are stored.</td>
+<td style="text-align: left;">2.5.3</td>
+<td style="text-align: right;">1&nbsp;March&nbsp;2022</td>
+<td style="text-align: left;">Added exception handling when creating temporary file. Also when retrieving files from a URL.</td>
 </tr>
 <tr>
-<td align="left">2.5.1</td>
-<td align="right">12&nbsp;February&nbsp;2022</td>
-<td align="left">Fixed bug 110 - crash on bad metadata line</td>
+<td style="text-align: left;">2.5.2</td>
+<td style="text-align: right;">27&nbsp;February&nbsp;2022</td>
+<td style="text-align: left;">Added <a href="#specifying-where-temporary-files-are-stored-with-tempdir"><code>tempDir</code></a> to specify where temporary files are stored.</td>
 </tr>
 <tr>
-<td align="left">2.5</td>
-<td align="right">14&nbsp;November&nbsp;2021</td>
-<td align="left">Added support for <code>&amp;nbsp;</code>. <a href="#exporting-converted-svg-and-png-files-exportGraphics"><code>exportGraphics: yes</code></a> exports PNG for SVG &amp; EPS files. Added support for EPS graphics.</td>
+<td style="text-align: left;">2.5.1</td>
+<td style="text-align: right;">12&nbsp;February&nbsp;2022</td>
+<td style="text-align: left;">Fixed bug 110 - crash on bad metadata line</td>
 </tr>
 <tr>
-<td align="left">2.4.3</td>
-<td align="right">24&nbsp;October&nbsp;2021</td>
-<td align="left">Added support for indirect links&comma; complementing reference links.</td>
+<td style="text-align: left;">2.5</td>
+<td style="text-align: right;">14&nbsp;November&nbsp;2021</td>
+<td style="text-align: left;">Added support for <code>&amp;nbsp;</code>. <a href="#exporting-converted-svg-and-png-files-exportGraphics"><code>exportGraphics: yes</code></a> exports PNG for SVG &amp; EPS files. Added support for EPS graphics.</td>
 </tr>
 <tr>
-<td align="left">2.4.2</td>
-<td align="right">18&nbsp;October&nbsp;2021</td>
-<td align="left">Added <a href="#hidemetadata"><code>hideMetadata: style</code></a> - to suppress <code>style.</code> items in the Processing Summary slide. Also flag overridden values in same.</td>
+<td style="text-align: left;">2.4.3</td>
+<td style="text-align: right;">24&nbsp;October&nbsp;2021</td>
+<td style="text-align: left;">Added support for indirect links&comma; complementing reference links.</td>
 </tr>
 <tr>
-<td align="left">2.4.1</td>
-<td align="right">2&nbsp;October&nbsp;2021</td>
-<td align="left">Fixed bug where code appeared in a slide&rsquo;s Notes slide</td>
+<td style="text-align: left;">2.4.2</td>
+<td style="text-align: right;">18&nbsp;October&nbsp;2021</td>
+<td style="text-align: left;">Added <a href="#hidemetadata"><code>hideMetadata: style</code></a> - to suppress <code>style.</code> items in the Processing Summary slide. Also flag overridden values in same.</td>
 </tr>
 <tr>
-<td align="left">2.4</td>
-<td align="right">19&nbsp;September&nbsp;2021</td>
-<td align="left">Some simple style information added to span support. fgcolor &amp; bgcolor hex RGB  metadata values are checked for validity.</td>
+<td style="text-align: left;">2.4.1</td>
+<td style="text-align: right;">2&nbsp;October&nbsp;2021</td>
+<td style="text-align: left;">Fixed bug where code appeared in a slide&rsquo;s Notes slide</td>
 </tr>
 <tr>
-<td align="left">2.3.4</td>
-<td align="right">7&nbsp;September&nbsp;2021</td>
-<td align="left">Added <a href="#section-navigation-buttons-sectionarrows"><code>SectionArrows</code></a> which enables navigation buttons between Section slides. <a href="#section-navigation-buttons-colour-sectionarrowscolour"><code>SectionArrowsColour</code></a> sets the buttons&rsquo; background colour.</td>
+<td style="text-align: left;">2.4</td>
+<td style="text-align: right;">19&nbsp;September&nbsp;2021</td>
+<td style="text-align: left;">Some simple style information added to span support. fgcolor &amp; bgcolor hex RGB  metadata values are checked for validity.</td>
 </tr>
 <tr>
-<td align="left">2.3.3</td>
-<td align="right">27&nbsp;August&nbsp;2021</td>
-<td align="left">Added <a href="#plain-style-table-of-contents"><code>TOCStyle: plain</code></a> Table Of Contents layout. Also can enable internal links in TOC and Section slides. Fixed <code>addTableLines</code> bug.</td>
+<td style="text-align: left;">2.3.4</td>
+<td style="text-align: right;">7&nbsp;September&nbsp;2021</td>
+<td style="text-align: left;">Added <a href="#section-navigation-buttons-sectionarrows"><code>SectionArrows</code></a> which enables navigation buttons between Section slides. <a href="#section-navigation-buttons-colour-sectionarrowscolour"><code>SectionArrowsColour</code></a> sets the buttons&rsquo; background colour.</td>
 </tr>
 <tr>
-<td align="left">2.3.2</td>
-<td align="right">23&nbsp;August&nbsp;2021</td>
-<td align="left">Added <a href="#circle-style-table-of-contents"><code>TOCStyle: circle</code></a> Table Of Contents layout. Also metadata to control Table Of Contents layout.</td>
+<td style="text-align: left;">2.3.3</td>
+<td style="text-align: right;">27&nbsp;August&nbsp;2021</td>
+<td style="text-align: left;">Added <a href="#plain-style-table-of-contents"><code>TOCStyle: plain</code></a> Table Of Contents layout. Also can enable internal links in TOC and Section slides. Fixed <code>addTableLines</code> bug.</td>
 </tr>
 <tr>
-<td align="left">2.3.1</td>
-<td align="right">21&nbsp;August&nbsp;2021</td>
-<td align="left">Forgot to mention <a href="#dynamic-metadata"><code>prev</code> / <code>pop</code></a> in documentation for 2.3.</td>
+<td style="text-align: left;">2.3.2</td>
+<td style="text-align: right;">23&nbsp;August&nbsp;2021</td>
+<td style="text-align: left;">Added <a href="#circle-style-table-of-contents"><code>TOCStyle: circle</code></a> Table Of Contents layout. Also metadata to control Table Of Contents layout.</td>
 </tr>
 <tr>
-<td align="left">2.3</td>
-<td align="right">21&nbsp;August&nbsp;2021</td>
-<td align="left">Fixed &ldquo;slide title as heading reference bug&rdquo;. Added Python release to runtime output. Refactored metadata handling.</td>
+<td style="text-align: left;">2.3.1</td>
+<td style="text-align: right;">21&nbsp;August&nbsp;2021</td>
+<td style="text-align: left;">Forgot to mention <a href="#dynamic-metadata"><code>prev</code> / <code>pop</code></a> in documentation for 2.3.</td>
 </tr>
 <tr>
-<td align="left">2.2.5</td>
-<td align="right">5&nbsp;August&nbsp;2021</td>
-<td align="left">You can turn on lines after table rows and columns with <code>addTableRowLines</code> and <code>addTableColumnLines</code>. You can also do <code>addTableLines</code> on a slide-by-slide basis. Also <code>addTableLineColour</code>&comma; <code>addTableLineWidth</code>&comma; and <code>addTableLineCount</code>.</td>
+<td style="text-align: left;">2.3</td>
+<td style="text-align: right;">21&nbsp;August&nbsp;2021</td>
+<td style="text-align: left;">Fixed &ldquo;slide title as heading reference bug&rdquo;. Added Python release to runtime output. Refactored metadata handling.</td>
 </tr>
 <tr>
-<td align="left">2.2.4</td>
-<td align="right">30&nbsp;July&nbsp;2021</td>
-<td align="left">You can turn on a border round a table or all cells with <code>addTableLines</code>. Fixed bug where slide notes appeared containing code fragments and subtitles.</td>
+<td style="text-align: left;">2.2.5</td>
+<td style="text-align: right;">5&nbsp;August&nbsp;2021</td>
+<td style="text-align: left;">You can turn on lines after table rows and columns with <code>addTableRowLines</code> and <code>addTableColumnLines</code>. You can also do <code>addTableLines</code> on a slide-by-slide basis. Also <code>addTableLineColour</code>&comma; <code>addTableLineWidth</code>&comma; and <code>addTableLineCount</code>.</td>
 </tr>
 <tr>
-<td align="left">2.2.3</td>
-<td align="right">25&nbsp;July&nbsp;2021</td>
-<td align="left">Code etc blocks can include numeric character and entity references</td>
+<td style="text-align: left;">2.2.4</td>
+<td style="text-align: right;">30&nbsp;July&nbsp;2021</td>
+<td style="text-align: left;">You can turn on a border round a table or all cells with <code>addTableLines</code>. Fixed bug where slide notes appeared containing code fragments and subtitles.</td>
 </tr>
 <tr>
-<td align="left">2.2.2</td>
-<td align="right">22&nbsp;July&nbsp;2021</td>
-<td align="left">Fixed bug where code blocks not initialised to none on starting a new slide</td>
+<td style="text-align: left;">2.2.3</td>
+<td style="text-align: right;">25&nbsp;July&nbsp;2021</td>
+<td style="text-align: left;">Code etc blocks can include numeric character and entity references</td>
 </tr>
 <tr>
-<td align="left">2.2.1</td>
-<td align="right">19&nbsp;July&nbsp;2021</td>
-<td align="left">Added <code>AdjustTitles</code> - to control whether md2pptx adjusts slide title positions and sizes. Made slide notes work again.</td>
+<td style="text-align: left;">2.2.2</td>
+<td style="text-align: right;">22&nbsp;July&nbsp;2021</td>
+<td style="text-align: left;">Fixed bug where code blocks not initialised to none on starting a new slide</td>
 </tr>
 <tr>
-<td align="left">2.2</td>
-<td align="right">20&nbsp;June&nbsp;2021</td>
-<td align="left">Added <code>IndentSpaces</code> - to control&comma; including dynamically&comma; how many spaces represent a single level of list indentation.</td>
+<td style="text-align: left;">2.2.1</td>
+<td style="text-align: right;">19&nbsp;July&nbsp;2021</td>
+<td style="text-align: left;">Added <code>AdjustTitles</code> - to control whether md2pptx adjusts slide title positions and sizes. Made slide notes work again.</td>
 </tr>
 <tr>
-<td align="left">2.1</td>
-<td align="right">21&nbsp;May&nbsp;2021</td>
-<td align="left">Added <code>&amp;lambda;</code>&comma; <code>&amp;mu;</code>&comma; <code>&amp;nu;</code>&comma; <code>&amp;pi</code>&comma; <code>&amp;rho</code>.; Allow more than one table or code block on a slide.</td>
+<td style="text-align: left;">2.2</td>
+<td style="text-align: right;">20&nbsp;June&nbsp;2021</td>
+<td style="text-align: left;">Added <code>IndentSpaces</code> - to control&comma; including dynamically&comma; how many spaces represent a single level of list indentation.</td>
 </tr>
 <tr>
-<td align="left">2.0.2</td>
-<td align="right">3&nbsp;May&nbsp;2021</td>
-<td align="left">A single code block can share a slide with a list block or a table / graphics block</td>
+<td style="text-align: left;">2.1</td>
+<td style="text-align: right;">21&nbsp;May&nbsp;2021</td>
+<td style="text-align: left;">Added <code>&amp;lambda;</code>&comma; <code>&amp;mu;</code>&comma; <code>&amp;nu;</code>&comma; <code>&amp;comma;&amp;;</code>&amp;rho`.; Allow more than one table or code block on a slide.</td>
 </tr>
 <tr>
-<td align="left">2.0.1</td>
-<td align="right">1&nbsp;May&nbsp;2021</td>
-<td align="left">Added <code>&amp;times;</code>&comma; <code>&amp;percnt;</code>&comma; <code>&amp;divide;</code>&comma; <code>&amp;forall;</code>&comma; <code>&amp;exist;</code>. Fixed &lsquo;three up graphic&rsquo; layout bug.</td>
+<td style="text-align: left;">2.0.2</td>
+<td style="text-align: right;">3&nbsp;May&nbsp;2021</td>
+<td style="text-align: left;">A single code block can share a slide with a list block or a table / graphics block</td>
 </tr>
 <tr>
-<td align="left">2.0</td>
-<td align="right">11&nbsp;April&nbsp;2021</td>
-<td align="left">Two slide content elements on a slide&comma; involving a major restructuring of the slide layout engine.</td>
+<td style="text-align: left;">2.0.1</td>
+<td style="text-align: right;">1&nbsp;May&nbsp;2021</td>
+<td style="text-align: left;">Added <code>&amp;times;</code>&comma; <code>&amp;percnt;</code>&comma; <code>&amp;divide;</code>&comma; <code>&amp;forall;</code>&comma; <code>&amp;exist;</code>. Fixed &lsquo;three up graphic&rsquo; layout bug.</td>
 </tr>
 <tr>
-<td align="left">1.9.5</td>
-<td align="right">28&nbsp;March&nbsp;2021</td>
-<td align="left">Added <code>&amp;hellip;</code>. Allow specification of gaps between cards. Allow specification of heading level for title slide.</td>
+<td style="text-align: left;">2.0</td>
+<td style="text-align: right;">11&nbsp;April&nbsp;2021</td>
+<td style="text-align: left;">Two slide content elements on a slide&comma; involving a major restructuring of the slide layout engine.</td>
 </tr>
 <tr>
-<td align="left">1.9.4</td>
-<td align="right">21&nbsp;March&nbsp;2021</td>
-<td align="left">Added controls code slide foreground and background colour RGB values.</td>
+<td style="text-align: left;">1.9.5</td>
+<td style="text-align: right;">28&nbsp;March&nbsp;2021</td>
+<td style="text-align: left;">Added <code>&amp;hellip;</code>. Allow specification of gaps between cards. Allow specification of heading level for title slide.</td>
 </tr>
 <tr>
-<td align="left">1.9.3</td>
-<td align="right">21&nbsp;March&nbsp;2021</td>
-<td align="left">Added controls on how many columns wide code is and fixed pitch height to width ratio.</td>
+<td style="text-align: left;">1.9.4</td>
+<td style="text-align: right;">21&nbsp;March&nbsp;2021</td>
+<td style="text-align: left;">Added controls code slide foreground and background colour RGB values.</td>
 </tr>
 <tr>
-<td align="left">1.9.2</td>
-<td align="right">16&nbsp;March&nbsp;2021</td>
-<td align="left">Added <code>&lt;pre&gt;</code>&comma; <code>&lt;code&gt;</code>&comma; triple backtick - with <code>&lt;span&gt;</code> colouring for <code>&lt;pre&gt;</code>. Added ways to make a no-title slide.</td>
+<td style="text-align: left;">1.9.3</td>
+<td style="text-align: right;">21&nbsp;March&nbsp;2021</td>
+<td style="text-align: left;">Added controls on how many columns wide code is and fixed pitch height to width ratio.</td>
 </tr>
 <tr>
-<td align="left">1.9.1</td>
-<td align="right">6&nbsp;March&nbsp;2021</td>
-<td align="left">Added <code>&amp;check;</code> entity reference. Reworked internals with more consistent layout and <code>getContentRec</code> and title formatting improvements. Prereq Python 3.8.</td>
+<td style="text-align: left;">1.9.2</td>
+<td style="text-align: right;">16&nbsp;March&nbsp;2021</td>
+<td style="text-align: left;">Added <code>&lt;pre&gt;</code>&comma; <code>&lt;code&gt;</code>&comma; triple backtick - with <code>&lt;span&gt;</code> colouring for <code>&lt;pre&gt;</code>. Added ways to make a no-title slide.</td>
 </tr>
 <tr>
-<td align="left">1.9</td>
-<td align="right">17&nbsp;February&nbsp;2021</td>
-<td align="left">Add support to specify which slide in master. Also numbersMargin</td>
+<td style="text-align: left;">1.9.1</td>
+<td style="text-align: right;">6&nbsp;March&nbsp;2021</td>
+<td style="text-align: left;">Added <code>&amp;check;</code> entity reference. Reworked internals with more consistent layout and <code>getContentRec</code> and title formatting improvements. Prereq Python 3.8.</td>
 </tr>
 <tr>
-<td align="left">1.8.1</td>
-<td align="right">10&nbsp;February&nbsp;2021</td>
-<td align="left">Card options: Rounded versus square corners. Titles above or in cards</td>
+<td style="text-align: left;">1.9</td>
+<td style="text-align: right;">17&nbsp;February&nbsp;2021</td>
+<td style="text-align: left;">Add support to specify which slide in master. Also numbersMargin</td>
 </tr>
 <tr>
-<td align="left">1.8</td>
-<td align="right">31&nbsp;January&nbsp;2021</td>
-<td align="left">SVG support for file and web graphics</td>
+<td style="text-align: left;">1.8.1</td>
+<td style="text-align: right;">10&nbsp;February&nbsp;2021</td>
+<td style="text-align: left;">Card options: Rounded versus square corners. Titles above or in cards</td>
 </tr>
 <tr>
-<td align="left">1.7.2</td>
-<td align="right">24&nbsp;January&nbsp;2021</td>
-<td align="left">Make vertical bars optional around image references</td>
+<td style="text-align: left;">1.8</td>
+<td style="text-align: right;">31&nbsp;January&nbsp;2021</td>
+<td style="text-align: left;">SVG support for file and web graphics</td>
 </tr>
 <tr>
-<td align="left">1.7.1</td>
-<td align="right">11&nbsp;January&nbsp;2021</td>
-<td align="left">Fixed bug where hyperlinks in slide titles didn&rsquo;t work</td>
+<td style="text-align: left;">1.7.2</td>
+<td style="text-align: right;">24&nbsp;January&nbsp;2021</td>
+<td style="text-align: left;">Make vertical bars optional around image references</td>
 </tr>
 <tr>
-<td align="left">1.7</td>
-<td align="right">9&nbsp;January&nbsp;2021</td>
-<td align="left">Added support for numbered list items</td>
+<td style="text-align: left;">1.7.1</td>
+<td style="text-align: right;">11&nbsp;January&nbsp;2021</td>
+<td style="text-align: left;">Fixed bug where hyperlinks in slide titles didn&rsquo;t work</td>
 </tr>
 <tr>
-<td align="left">1.6.3</td>
-<td align="right">2&nbsp;January&nbsp;2021</td>
-<td align="left">Added support for vertical cards. Also new <code>CardTitleAlign</code> and <code>CardLayout</code> metadata&comma; plus <code>basetextsize</code> and <code>basetextdecrement</code> Dynamic Metadata items.</td>
+<td style="text-align: left;">1.7</td>
+<td style="text-align: right;">9&nbsp;January&nbsp;2021</td>
+<td style="text-align: left;">Added support for numbered list items</td>
 </tr>
 <tr>
-<td align="left">1.6.2</td>
-<td align="right">1&nbsp;January&nbsp;2021</td>
-<td align="left">Added 3 slide-level Dynamic Metadata capabilities and <code>cardpercent</code> metadata value.</td>
+<td style="text-align: left;">1.6.3</td>
+<td style="text-align: right;">2&nbsp;January&nbsp;2021</td>
+<td style="text-align: left;">Added support for vertical cards. Also new <code>CardTitleAlign</code> and <code>CardLayout</code> metadata&comma; plus <code>basetextsize</code> and <code>basetextdecrement</code> Dynamic Metadata items.</td>
 </tr>
 <tr>
-<td align="left">1.6.1</td>
-<td align="right">29&nbsp;December&nbsp;2020</td>
-<td align="left">Added <code>&lt;a id=</code> as an alternative hyperlink anchor.</td>
+<td style="text-align: left;">1.6.2</td>
+<td style="text-align: right;">1&nbsp;January&nbsp;2021</td>
+<td style="text-align: left;">Added 3 slide-level Dynamic Metadata capabilities and <code>cardpercent</code> metadata value.</td>
 </tr>
 <tr>
-<td align="left">1.6</td>
-<td align="right">22&nbsp;December&nbsp;2020</td>
-<td align="left">Added <a href="#card-slides">Card Slide</a> support. Metadata keys are now case-insensitive.</td>
+<td style="text-align: left;">1.6.1</td>
+<td style="text-align: right;">29&nbsp;December&nbsp;2020</td>
+<td style="text-align: left;">Added <code>&lt;a id=</code> as an alternative hyperlink anchor.</td>
 </tr>
 <tr>
-<td align="left">1.5</td>
-<td align="right">7&nbsp;December&nbsp;2020</td>
-<td align="left">Pictures now can have a tooltip. You can define inter-slide links on both pictures and runs of text. You can omit the final <code>|</code> of a table line.</td>
+<td style="text-align: left;">1.6</td>
+<td style="text-align: right;">22&nbsp;December&nbsp;2020</td>
+<td style="text-align: left;">Added <a href="#card-slides">Card Slide</a> support. Metadata keys are now case-insensitive.</td>
 </tr>
 <tr>
-<td align="left">1.4</td>
-<td align="right">23&nbsp;November&nbsp;2020</td>
-<td align="left">Task slides&rsquo; slide numbers are hyperlinked to the relevant slide</td>
+<td style="text-align: left;">1.5</td>
+<td style="text-align: right;">7&nbsp;December&nbsp;2020</td>
+<td style="text-align: left;">Pictures now can have a tooltip. You can define inter-slide links on both pictures and runs of text. You can omit the final <code>|</code> of a table line.</td>
 </tr>
 <tr>
-<td align="left">1.3</td>
-<td align="right">20&nbsp;November&nbsp;2020</td>
-<td align="left">Glossary terms now have tooltips and hyperlinks to the relevant Glossary slide. Footnotes have hyperlinks to the relevant Footnotes slide.</td>
+<td style="text-align: left;">1.4</td>
+<td style="text-align: right;">23&nbsp;November&nbsp;2020</td>
+<td style="text-align: left;">Task slides&rsquo; slide numbers are hyperlinked to the relevant slide</td>
 </tr>
 <tr>
-<td align="left">1.2</td>
-<td align="right">3&nbsp;November&nbsp;2020</td>
-<td align="left">Support URLs for graphics. Reworked Processing Summary slide to use a flowed table.</td>
+<td style="text-align: left;">1.3</td>
+<td style="text-align: right;">20&nbsp;November&nbsp;2020</td>
+<td style="text-align: left;">Glossary terms now have tooltips and hyperlinks to the relevant Glossary slide. Footnotes have hyperlinks to the relevant Footnotes slide.</td>
 </tr>
 <tr>
-<td align="left">1.1</td>
-<td align="right">25&nbsp;October&nbsp;2020</td>
-<td align="left">Introduce Template as a better replacement for Master - which still works. Add German characters. Better template file searching. Escape underscore. Better handling of continuation onto second and subsequent lines.</td>
+<td style="text-align: left;">1.2</td>
+<td style="text-align: right;">3&nbsp;November&nbsp;2020</td>
+<td style="text-align: left;">Support URLs for graphics. Reworked Processing Summary slide to use a flowed table.</td>
 </tr>
 <tr>
-<td align="left">1.0</td>
-<td align="right">13&nbsp;October&nbsp;2020</td>
-<td align="left">Python 3&comma; Support input filename as first command line parameter.</td>
+<td style="text-align: left;">1.1</td>
+<td style="text-align: right;">25&nbsp;October&nbsp;2020</td>
+<td style="text-align: left;">Introduce Template as a better replacement for Master - which still works. Add German characters. Better template file searching. Escape underscore. Better handling of continuation onto second and subsequent lines.</td>
 </tr>
 <tr>
-<td align="left">0.9</td>
-<td align="right">4&nbsp;September&nbsp;2020</td>
-<td align="left">Footnote slide support</td>
+<td style="text-align: left;">1.0</td>
+<td style="text-align: right;">13&nbsp;October&nbsp;2020</td>
+<td style="text-align: left;">Python 3&comma; Support input filename as first command line parameter.</td>
 </tr>
 <tr>
-<td align="left">0.8</td>
-<td align="right">14&nbsp;June&nbsp;2020</td>
-<td align="left"><code>bgcolor</code> is now <code>style.bgcolor</code>. Added <code>style.fgcolor</code> and <code>style.emphasis</code>.</td>
+<td style="text-align: left;">0.9</td>
+<td style="text-align: right;">4&nbsp;September&nbsp;2020</td>
+<td style="text-align: left;">Footnote slide support</td>
 </tr>
 <tr>
-<td align="left">0.7.3</td>
-<td align="right">24&nbsp;May&nbsp;2020</td>
-<td align="left">Allow background colouring via <code>span</code> elements</td>
+<td style="text-align: left;">0.8</td>
+<td style="text-align: right;">14&nbsp;June&nbsp;2020</td>
+<td style="text-align: left;"><code>bgcolor</code> is now <code>style.bgcolor</code>. Added <code>style.fgcolor</code> and <code>style.emphasis</code>.</td>
 </tr>
 <tr>
-<td align="left">0.7.2</td>
-<td align="right">14&nbsp;April&nbsp;2020</td>
-<td align="left">Support three graphics on a slide. Added <code>&amp;equals;</code> entity reference. Added <code>tableMargin</code>.</td>
+<td style="text-align: left;">0.7.3</td>
+<td style="text-align: right;">24&nbsp;May&nbsp;2020</td>
+<td style="text-align: left;">Allow background colouring via <code>span</code> elements</td>
 </tr>
 <tr>
-<td align="left">0.7.1</td>
-<td align="right">14&nbsp;November&nbsp;2019</td>
-<td align="left">Make slide titles longer. Fixed formatting issue with one-graphic-above-another <a href="#table-slides">table slide</a>.</td>
+<td style="text-align: left;">0.7.2</td>
+<td style="text-align: right;">14&nbsp;April&nbsp;2020</td>
+<td style="text-align: left;">Support three graphics on a slide. Added <code>&amp;equals;</code> entity reference. Added <code>tableMargin</code>.</td>
 </tr>
 <tr>
-<td align="left">0.7</td>
-<td align="right">3&nbsp;November&nbsp;2019</td>
-<td align="left">Support <code>abbr</code> element as a glossary item. Each distinct term leads to a glossary slide entry at the back of the presentation.</td>
+<td style="text-align: left;">0.7.1</td>
+<td style="text-align: right;">14&nbsp;November&nbsp;2019</td>
+<td style="text-align: left;">Make slide titles longer. Fixed formatting issue with one-graphic-above-another <a href="#table-slides">table slide</a>.</td>
 </tr>
 <tr>
-<td align="left">0.6</td>
-<td align="right">8&nbsp;October&nbsp;2019</td>
-<td align="left">Support vertical pair of graphics in a table<br/>Fixed some issues with Markdown-syntax hyperlinks<br/>Support escaped square brackets <code>\[</code> and <code>\]</code>&comma;<code>&amp;lsqb;</code> and <code>&amp;rsqb;</code> being newly-supported alternatives</td>
+<td style="text-align: left;">0.7</td>
+<td style="text-align: right;">3&nbsp;November&nbsp;2019</td>
+<td style="text-align: left;">Support <code>abbr</code> element as a glossary item. Each distinct term leads to a glossary slide entry at the back of the presentation.</td>
 </tr>
 <tr>
-<td align="left">0.5</td>
-<td align="right">12&nbsp;May&nbsp;2019</td>
-<td align="left">CriticMarkup support</td>
+<td style="text-align: left;">0.6</td>
+<td style="text-align: right;">8&nbsp;October&nbsp;2019</td>
+<td style="text-align: left;">Support vertical pair of graphics in a table<br/>Fixed some issues with Markdown-syntax hyperlinks<br/>Support escaped square brackets <code>\[</code> and <code>\]</code>&comma;<code>&amp;lsqb;</code> and <code>&amp;rsqb;</code> being newly-supported alternatives</td>
 </tr>
 <tr>
-<td align="left">0.4.5</td>
-<td align="right">5&nbsp;May&nbsp;2019</td>
-<td align="left">Some numeric character references</td>
+<td style="text-align: left;">0.5</td>
+<td style="text-align: right;">12&nbsp;May&nbsp;2019</td>
+<td style="text-align: left;">CriticMarkup support</td>
 </tr>
 <tr>
-<td align="left">0.4.4</td>
-<td align="right">6&nbsp;March&nbsp;2019</td>
-<td align="left">Processing summary slide shows build date and time</td>
+<td style="text-align: left;">0.4.5</td>
+<td style="text-align: right;">5&nbsp;May&nbsp;2019</td>
+<td style="text-align: left;">Some numeric character references</td>
 </tr>
 <tr>
-<td align="left">0.4.3</td>
-<td align="right">20&nbsp;January&nbsp;2019</td>
-<td align="left">Support a few HTML entity references - punctuation and arrows.<br/>Support split task slide sets - completed and incomplete.<br/>Task tags are sorted.</td>
+<td style="text-align: left;">0.4.4</td>
+<td style="text-align: right;">6&nbsp;March&nbsp;2019</td>
+<td style="text-align: left;">Processing summary slide shows build date and time</td>
 </tr>
 <tr>
-<td align="left">0.4.2</td>
-<td align="right">13&nbsp;January&nbsp;2019</td>
-<td align="left">Tasks slide set controllable with metadata <code>taskSlides</code> and <code>tasksPerSlide</code></td>
+<td style="text-align: left;">0.4.3</td>
+<td style="text-align: right;">20&nbsp;January&nbsp;2019</td>
+<td style="text-align: left;">Support a few HTML entity references - punctuation and arrows.<br/>Support split task slide sets - completed and incomplete.<br/>Task tags are sorted.</td>
 </tr>
 <tr>
-<td align="left">0.4.1</td>
-<td align="right">9&nbsp;January&nbsp;2019</td>
-<td align="left">Enhanced Taskpaper support with <code>@due</code>&comma; <code>@tags</code>&comma; and <code>@done</code>&comma; and reworked as a series of <a href="#table-slides">table slides</a>.</td>
+<td style="text-align: left;">0.4.2</td>
+<td style="text-align: right;">13&nbsp;January&nbsp;2019</td>
+<td style="text-align: left;">Tasks slide set controllable with metadata <code>taskSlides</code> and <code>tasksPerSlide</code></td>
 </tr>
 <tr>
-<td align="left">0.4</td>
-<td align="right">7&nbsp;January&nbsp;2019</td>
-<td align="left">Support shrinking of table cell font and margins.<br/>Added two-to-by-two grid of graphics on a slide.</td>
+<td style="text-align: left;">0.4.1</td>
+<td style="text-align: right;">9&nbsp;January&nbsp;2019</td>
+<td style="text-align: left;">Enhanced Taskpaper support with <code>@due</code>&comma; <code>@tags</code>&comma; and <code>@done</code>&comma; and reworked as a series of <a href="#table-slides">table slides</a>.</td>
 </tr>
 <tr>
-<td align="left">0.3.2</td>
-<td align="right">3 January 2019</td>
-<td align="left">Support <code>\#</code> as a literal octothorpe/hash/pound.<br/>Tidied up reporting.<br/>Added superscript, subscript, strikethrough, and underline text effects.</td>
+<td style="text-align: left;">0.4</td>
+<td style="text-align: right;">7&nbsp;January&nbsp;2019</td>
+<td style="text-align: left;">Support shrinking of table cell font and margins.<br/>Added two-to-by-two grid of graphics on a slide.</td>
 </tr>
 <tr>
-<td align="left">0.3.1</td>
-<td align="right">3 November 2018</td>
-<td align="left">Fixed support for <code>&lt;br/&gt;</code> so it won&rsquo;t create a bullet on the new line.</td>
+<td style="text-align: left;">0.3.2</td>
+<td style="text-align: right;">3 January 2019</td>
+<td style="text-align: left;">Support <code>\#</code> as a literal octothorpe/hash/pound.<br/>Tidied up reporting.<br/>Added superscript, subscript, strikethrough, and underline text effects.</td>
 </tr>
 <tr>
-<td align="left">0.3</td>
-<td align="right">22 October 2018</td>
-<td align="left">Added customisation for bold and italic text</td>
+<td style="text-align: left;">0.3.1</td>
+<td style="text-align: right;">3 November 2018</td>
+<td style="text-align: left;">Fixed support for <code>&lt;br/&gt;</code> so it won&rsquo;t create a bullet on the new line.</td>
 </tr>
 <tr>
-<td align="left">0.2</td>
-<td align="right">3 September 2018</td>
-<td align="left">Added ways of controlling bullet sizes</td>
+<td style="text-align: left;">0.3</td>
+<td style="text-align: right;">22 October 2018</td>
+<td style="text-align: left;">Added customisation for bold and italic text</td>
 </tr>
 <tr>
-<td align="left">0.1</td>
-<td align="right">1 April 2018</td>
-<td align="left">Initial Prototype</td>
+<td style="text-align: left;">0.2</td>
+<td style="text-align: right;">3 September 2018</td>
+<td style="text-align: left;">Added ways of controlling bullet sizes</td>
+</tr>
+<tr>
+<td style="text-align: left;">0.1</td>
+<td style="text-align: right;">1 April 2018</td>
+<td style="text-align: left;">Initial Prototype</td>
 </tr>
 </tbody>
 </table>
@@ -2768,12 +2776,11 @@ Additionally, a placeholder rectangle is rendered on a slide.</p>
 </ul>
 <p>The <code>data:</code> URI example actually works! Try it.</p>
 <p>For cases other than the local file, the reference - when displayed by md2pptx - is shortened to show the beginning and the end of the reference. This is to make it easy to recognise if you&rsquo;ve accidentally repeated the reference. Here is an example:</p>
-<div class="highlight"><pre>Slides:
+<div class="highlight"><pre><span></span><code>Slides:
 =======
 
    1     Test Title                                           --&gt; data:image/png;base64,/9j.../Nka02WcDC6hCtKgQhCAP/9k=
-</pre></div>
-
+</code></pre></div>
 <p>For image graphics only PNG and JPEG have been tested. While the code doesn&rsquo;t explicitly prohibit other image file types they aren&rsquo;t currently supported.</p>
 <p>Scalable Vector Graphics (SVG) format is only supported if you have installed the CairoSVG Python package - as PowerPoint doesn&rsquo;t support it (and nor does python-pptx). SVG files - whether from the web or a local file - are converted to a temporary PNG file first, before copying into the PowerPoint slide deck.</p>
 <p>SVG support uses the <a href="https://cairosvg.org/">CairoSVG</a> library. md2pptx&rsquo;s SVG support is limited by that available in CairoSVG and so not all SVG files are supported.</p>
@@ -3309,12 +3316,11 @@ To create an internal slide reference you need to do two things:</p>
 <li>Code a reference to the target slide using the href.</li>
 </ol>
 <p>The above syntax is in a form called <em>Reference Hyperlinking</em>. You can use an alternative form - called <em>Indirect Hyperlinking</em>. To code an external URL using an indirect hyperlink use the form</p>
-<div class="highlight"><pre>[IBM Website][IBM]
+<div class="highlight"><pre><span></span><code>[IBM Website][IBM]
 
 
 [IBM]: https://www.ibm.com
-</pre></div>
-
+</code></pre></div>
 <p>You might prefer the indirect form to the (inline) reference form for a couple of reasons:</p>
 <ul>
 <li>You can reuse the same link, coding it in one place.</li>
@@ -3374,19 +3380,18 @@ To create an internal slide reference you need to do two things:</p>
 </ol>
 <h4 id="sample-macro-to-remove-the-first-slide">Sample Macro To Remove The First Slide<a class="headerlink" href="#sample-macro-to-remove-the-first-slide" title="Permanent link"></a></h4>
 <p>You might want to remove the first slide - for Production. Here&rsquo;s a macro that will do that:</p>
-<p><div class="highlight"><pre>Sub x()
+<p><div class="highlight"><pre><span></span><code>Sub x()
   ActivePresentation.Slides(1).Delete
 End Sub
-</pre></div>
+</code></pre></div>
 You could invoke it from a slide  with:</p>
-<div class="highlight"><pre>[Remove First Slide](ppaction://macro?name=removeFirstSlide)
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>[Remove First Slide](ppaction://macro?name=removeFirstSlide)
+</code></pre></div>
 <p>or you could place an Action Button to run the <code>removeFirstSlide</code> macro on the <a href="#processing-summary">Processing Summary</a> slide itself. To do that edit the template presentation and place a custom button on the first slide.</p>
 <h4 id="sample-macro-to-remove-the-first-slide-and-save-as-a-pptx-file">Sample Macro To Remove The First Slide And Save As A .pptx File<a class="headerlink" href="#sample-macro-to-remove-the-first-slide-and-save-as-a-pptx-file" title="Permanent link"></a></h4>
 <p><a id="sample-macro-to-remove-the-first-slide-and-save-as-a-pptx-file"></a></p>
 <p>Here is a sample set of macros that further prepare the presentation for Production:</p>
-<div class="highlight"><pre>Sub removeFirstSlide()
+<div class="highlight"><pre><span></span><code>Sub removeFirstSlide()
   ActivePresentation.Slides(1).Delete
 End Sub
 
@@ -3395,7 +3400,7 @@ Sub savePresentationAsPPTX()
   pptmName = ActivePresentation.FullName
 
   Dim pptxName As String
-  pptxName = Left(pptmName, InStr(pptmName, &quot;.&quot;)) &amp;; &quot;pptx&quot;
+  pptxName = Left(pptmName, InStr(pptmName, ".")) &amp;; "pptx"
 
   ActivePresentation.SaveAs pptxName, ppSaveAsOpenXMLPresentation
 End Sub
@@ -3405,8 +3410,7 @@ Sub removeFirstSlideAndSaveAsPPTX()
 
   Call savePresentationAsPPTX
 End Sub
-</pre></div>
-
+</code></pre></div>
 <p>Again, you might place an Action Button to run <code>removeFirstSlideAndSaveAsPPTX</code> on the <a href="#processing-summary">Processing Summary</a> slide.</p>
 <h2 id="html-comments">HTML Comments<a class="headerlink" href="#html-comments" title="Permanent link"></a></h2>
 <p><a id="html-comments"></a></p>
@@ -3430,36 +3434,36 @@ End Sub
 <table>
 <thead>
 <tr>
-<th align="left">Effect</th>
-<th align="right">HTML Element</th>
-<th align="left">Example</th>
-<th align="left">Produces</th>
+<th style="text-align: left;">Effect</th>
+<th style="text-align: right;">HTML Element</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Produces</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left">Superscript</td>
-<td align="right"><code>sup</code></td>
-<td align="left"><code>x&lt;sup&gt;2&lt;/sup&gt;</code></td>
-<td align="left">x<sup>2</sup></td>
+<td style="text-align: left;">Superscript</td>
+<td style="text-align: right;"><code>sup</code></td>
+<td style="text-align: left;"><code>x&lt;sup&gt;2&lt;/sup&gt;</code></td>
+<td style="text-align: left;">x<sup>2</sup></td>
 </tr>
 <tr>
-<td align="left">Subscript</td>
-<td align="right"><code>sub</code></td>
-<td align="left"><code>C&lt;sub&gt;6&lt;/sub&gt;H&lt;sub&gt;12&lt;/sub&gt;O&lt;sub&gt;6&lt;/sub&gt;</code></td>
-<td align="left">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td>
+<td style="text-align: left;">Subscript</td>
+<td style="text-align: right;"><code>sub</code></td>
+<td style="text-align: left;"><code>C&lt;sub&gt;6&lt;/sub&gt;H&lt;sub&gt;12&lt;/sub&gt;O&lt;sub&gt;6&lt;/sub&gt;</code></td>
+<td style="text-align: left;">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></td>
 </tr>
 <tr>
-<td align="left">Underline</td>
-<td align="right"><code>ins</code></td>
-<td align="left"><code>this is &lt;ins&gt;important&lt;/ins&gt;</code></td>
-<td align="left">this is <ins>important</ins></td>
+<td style="text-align: left;">Underline</td>
+<td style="text-align: right;"><code>ins</code></td>
+<td style="text-align: left;"><code>this is &lt;ins&gt;important&lt;/ins&gt;</code></td>
+<td style="text-align: left;">this is <ins>important</ins></td>
 </tr>
 <tr>
-<td align="left">Strikethrough</td>
-<td align="right"><code>del</code></td>
-<td align="left"><code>this is &lt;del&gt;obsolete&gt;/del&gt;</code></td>
-<td align="left">this is <del>obsolete</del></td>
+<td style="text-align: left;">Strikethrough</td>
+<td style="text-align: right;"><code>del</code></td>
+<td style="text-align: left;"><code>this is &lt;del&gt;obsolete&gt;/del&gt;</code></td>
+<td style="text-align: left;">this is <del>obsolete</del></td>
 </tr>
 </tbody>
 </table>
@@ -3539,176 +3543,176 @@ End Sub
 <table>
 <thead>
 <tr>
-<th align="left">Entity Reference</th>
-<th align="center">Character</th>
-<th align="left">Entity Reference</th>
-<th align="center">Character</th>
-<th align="left">Entity Reference</th>
-<th align="center">Character</th>
-<th align="left">Entity Reference</th>
-<th align="center">Character</th>
+<th style="text-align: left;">Entity Reference</th>
+<th style="text-align: center;">Character</th>
+<th style="text-align: left;">Entity Reference</th>
+<th style="text-align: center;">Character</th>
+<th style="text-align: left;">Entity Reference</th>
+<th style="text-align: center;">Character</th>
+<th style="text-align: left;">Entity Reference</th>
+<th style="text-align: center;">Character</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left"><code>&amp;lt;</code></td>
-<td align="center">&lt;</td>
-<td align="left"><code>&amp;larr;</code></td>
-<td align="center">&larr;</td>
-<td align="left"><code>&amp;auml;</code></td>
-<td align="center">&auml;</td>
-<td align="left"><code>grave;</code></td>
-<td align="center">&grave;</td>
+<td style="text-align: left;"><code>&amp;lt;</code></td>
+<td style="text-align: center;">&lt;</td>
+<td style="text-align: left;"><code>&amp;larr;</code></td>
+<td style="text-align: center;">&larr;</td>
+<td style="text-align: left;"><code>&amp;auml;</code></td>
+<td style="text-align: center;">&auml;</td>
+<td style="text-align: left;"><code>grave;</code></td>
+<td style="text-align: center;">&grave;</td>
 </tr>
 <tr>
-<td align="left"><code>&amp;gt;</code></td>
-<td align="center">&gt;</td>
-<td align="left"><code>&amp;rarr;</code></td>
-<td align="center">&rarr;</td>
-<td align="left"><code>&amp;Auml;</code></td>
-<td align="center">&Auml;</td>
-<td align="left"><code>&amp;apos;</code></td>
-<td align="center">&apos;</td>
+<td style="text-align: left;"><code>&amp;gt;</code></td>
+<td style="text-align: center;">&gt;</td>
+<td style="text-align: left;"><code>&amp;rarr;</code></td>
+<td style="text-align: center;">&rarr;</td>
+<td style="text-align: left;"><code>&amp;Auml;</code></td>
+<td style="text-align: center;">&Auml;</td>
+<td style="text-align: left;"><code>&amp;apos;</code></td>
+<td style="text-align: center;">&apos;</td>
 </tr>
 <tr>
-<td align="left"><code>&amp;ge;</code></td>
-<td align="center">&ge;</td>
-<td align="left"><code>&amp;uarr;</code></td>
-<td align="center">&uarr;</td>
-<td align="left"><code>&amp;uuml;</code></td>
-<td align="center">&uuml;</td>
-<td align="left"><code>&amp;lsquo;</code></td>
-<td align="center">&lsquo;</td>
+<td style="text-align: left;"><code>&amp;ge;</code></td>
+<td style="text-align: center;">&ge;</td>
+<td style="text-align: left;"><code>&amp;uarr;</code></td>
+<td style="text-align: center;">&uarr;</td>
+<td style="text-align: left;"><code>&amp;uuml;</code></td>
+<td style="text-align: center;">&uuml;</td>
+<td style="text-align: left;"><code>&amp;lsquo;</code></td>
+<td style="text-align: center;">&lsquo;</td>
 </tr>
 <tr>
-<td align="left"><code>&amp;le;</code></td>
-<td align="center">&le;</td>
-<td align="left"><code>&amp;darr;</code></td>
-<td align="center">&darr;</td>
-<td align="left"><code>&amp;Uuml;</code></td>
-<td align="center">&Uuml;</td>
-<td align="left"><code>&amp;rsquo;</code></td>
-<td align="center">&rsquo;</td>
+<td style="text-align: left;"><code>&amp;le;</code></td>
+<td style="text-align: center;">&le;</td>
+<td style="text-align: left;"><code>&amp;darr;</code></td>
+<td style="text-align: center;">&darr;</td>
+<td style="text-align: left;"><code>&amp;Uuml;</code></td>
+<td style="text-align: center;">&Uuml;</td>
+<td style="text-align: left;"><code>&amp;rsquo;</code></td>
+<td style="text-align: center;">&rsquo;</td>
 </tr>
 <tr>
-<td align="left"><code>&amp;asymp;</code></td>
-<td align="center">&asymp;</td>
-<td align="left"><code>&amp;harr;</code></td>
-<td align="center">&harr;</td>
-<td align="left"><code>&amp;ouml;</code></td>
-<td align="center">&ouml;</td>
-<td align="left"><code>&amp;quot;</code></td>
-<td align="center">&quot;</td>
+<td style="text-align: left;"><code>&amp;asymp;</code></td>
+<td style="text-align: center;">&asymp;</td>
+<td style="text-align: left;"><code>&amp;harr;</code></td>
+<td style="text-align: center;">&harr;</td>
+<td style="text-align: left;"><code>&amp;ouml;</code></td>
+<td style="text-align: center;">&ouml;</td>
+<td style="text-align: left;"><code>&amp;quot;</code></td>
+<td style="text-align: center;">&quot;</td>
 </tr>
 <tr>
-<td align="left"><code>&amp;Delta;</code></td>
-<td align="center">&Delta;</td>
-<td align="left"><code>&amp;varr;</code></td>
-<td align="center">&varr;</td>
-<td align="left"><code>&amp;Ouml;</code></td>
-<td align="center">&Ouml;</td>
-<td align="left"><code>&amp;ldquo;</code></td>
-<td align="center">&ldquo;</td>
+<td style="text-align: left;"><code>&amp;Delta;</code></td>
+<td style="text-align: center;">&Delta;</td>
+<td style="text-align: left;"><code>&amp;varr;</code></td>
+<td style="text-align: center;">&varr;</td>
+<td style="text-align: left;"><code>&amp;Ouml;</code></td>
+<td style="text-align: center;">&Ouml;</td>
+<td style="text-align: left;"><code>&amp;ldquo;</code></td>
+<td style="text-align: center;">&ldquo;</td>
 </tr>
 <tr>
-<td align="left"><code>&amp;delta;</code></td>
-<td align="center">&delta;</td>
-<td align="left"><code>&amp;nearr;</code></td>
-<td align="center">&nearr;</td>
-<td align="left"><code>&amp;szlig;</code></td>
-<td align="center">&szlig;</td>
-<td align="left"><code>&amp;rdquo;</code></td>
-<td align="center">&rdquo;</td>
+<td style="text-align: left;"><code>&amp;delta;</code></td>
+<td style="text-align: center;">&delta;</td>
+<td style="text-align: left;"><code>&amp;nearr;</code></td>
+<td style="text-align: center;">&nearr;</td>
+<td style="text-align: left;"><code>&amp;szlig;</code></td>
+<td style="text-align: center;">&szlig;</td>
+<td style="text-align: left;"><code>&amp;rdquo;</code></td>
+<td style="text-align: center;">&rdquo;</td>
 </tr>
 <tr>
-<td align="left"><code>&amp;sim;</code></td>
-<td align="center">&sim;</td>
-<td align="left"><code>&amp;nwarr;</code></td>
-<td align="center">&nwarr;</td>
-<td align="left"><code>&amp;euro;</code></td>
-<td align="center">&euro;</td>
-<td align="left"><code>&amp;Oslash;</code></td>
-<td align="center">&Oslash;</td>
+<td style="text-align: left;"><code>&amp;sim;</code></td>
+<td style="text-align: center;">&sim;</td>
+<td style="text-align: left;"><code>&amp;nwarr;</code></td>
+<td style="text-align: center;">&nwarr;</td>
+<td style="text-align: left;"><code>&amp;euro;</code></td>
+<td style="text-align: center;">&euro;</td>
+<td style="text-align: left;"><code>&amp;Oslash;</code></td>
+<td style="text-align: center;">&Oslash;</td>
 </tr>
 <tr>
-<td align="left"><code>&amp;lowast;</code></td>
-<td align="center">&lowast;</td>
-<td align="left"><code>&amp;searr;</code></td>
-<td align="center">&searr;</td>
-<td align="left"><code>&amp;hellip;</code></td>
-<td align="center">&hellip;</td>
-<td align="left"><code>&amp;oslash;</code></td>
-<td align="center">&oslash;</td>
+<td style="text-align: left;"><code>&amp;lowast;</code></td>
+<td style="text-align: center;">&lowast;</td>
+<td style="text-align: left;"><code>&amp;searr;</code></td>
+<td style="text-align: center;">&searr;</td>
+<td style="text-align: left;"><code>&amp;hellip;</code></td>
+<td style="text-align: center;">&hellip;</td>
+<td style="text-align: left;"><code>&amp;oslash;</code></td>
+<td style="text-align: center;">&oslash;</td>
 </tr>
 <tr>
-<td align="left"><code>&amp;semi;</code></td>
-<td align="center">&semi;</td>
-<td align="left"><code>&amp;swarr;</code></td>
-<td align="center">&swarr;</td>
-<td align="left"><code>&amp;percnt;</code></td>
-<td align="center">&percnt;</td>
-<td align="left"></td>
-<td align="center"></td>
+<td style="text-align: left;"><code>&amp;semi;</code></td>
+<td style="text-align: center;">&semi;</td>
+<td style="text-align: left;"><code>&amp;swarr;</code></td>
+<td style="text-align: center;">&swarr;</td>
+<td style="text-align: left;"><code>&amp;percnt;</code></td>
+<td style="text-align: center;">&percnt;</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
 </tr>
 <tr>
-<td align="left"><code>&amp;colon;</code></td>
-<td align="center">&colon;</td>
-<td align="left"><code>&amp;lsqb;</code></td>
-<td align="center">&lsqb;</td>
-<td align="left"><code>&amp;divide;</code></td>
-<td align="center">&divide;</td>
-<td align="left"></td>
-<td align="center"></td>
+<td style="text-align: left;"><code>&amp;colon;</code></td>
+<td style="text-align: center;">&colon;</td>
+<td style="text-align: left;"><code>&amp;lsqb;</code></td>
+<td style="text-align: center;">&lsqb;</td>
+<td style="text-align: left;"><code>&amp;divide;</code></td>
+<td style="text-align: center;">&divide;</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
 </tr>
 <tr>
-<td align="left"><code>&amp;amp;</code></td>
-<td align="center">&amp;</td>
-<td align="left"><code>&amp;rsqb;</code></td>
-<td align="center">&rsqb;</td>
-<td align="left"><code>&amp;forall;</code></td>
-<td align="center">&forall;</td>
-<td align="left"></td>
-<td align="center"></td>
+<td style="text-align: left;"><code>&amp;amp;</code></td>
+<td style="text-align: center;">&amp;</td>
+<td style="text-align: left;"><code>&amp;rsqb;</code></td>
+<td style="text-align: center;">&rsqb;</td>
+<td style="text-align: left;"><code>&amp;forall;</code></td>
+<td style="text-align: center;">&forall;</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
 </tr>
 <tr>
-<td align="left"><code>&amp;comma;</code></td>
-<td align="center">&comma;</td>
-<td align="left"><code>&amp;infin;</code></td>
-<td align="center">&infin;</td>
-<td align="left"><code>&amp;exist;</code></td>
-<td align="center">&exist;</td>
-<td align="left"></td>
-<td align="center"></td>
+<td style="text-align: left;"><code>&amp;comma;</code></td>
+<td style="text-align: center;">&comma;</td>
+<td style="text-align: left;"><code>&amp;infin;</code></td>
+<td style="text-align: center;">&infin;</td>
+<td style="text-align: left;"><code>&amp;exist;</code></td>
+<td style="text-align: center;">&exist;</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
 </tr>
 <tr>
-<td align="left"><code>&amp;check;</code></td>
-<td align="center">&check;</td>
-<td align="left"><code>&amp;times;</code></td>
-<td align="center">&times;</td>
-<td align="left"><code>&amp;lambda;</code></td>
-<td align="center">&lambda;</td>
-<td align="left"></td>
-<td align="center"></td>
+<td style="text-align: left;"><code>&amp;check;</code></td>
+<td style="text-align: center;">&check;</td>
+<td style="text-align: left;"><code>&amp;times;</code></td>
+<td style="text-align: center;">&times;</td>
+<td style="text-align: left;"><code>&amp;lambda;</code></td>
+<td style="text-align: center;">&lambda;</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
 </tr>
 <tr>
-<td align="left"><code>&amp;mu;</code></td>
-<td align="center">&mu;</td>
-<td align="left"><code>&amp;nu;</code></td>
-<td align="center">&nu;</td>
-<td align="left"><code>&amp;pi;</code></td>
-<td align="center">&pi;</td>
-<td align="left"></td>
-<td align="center"></td>
+<td style="text-align: left;"><code>&amp;mu;</code></td>
+<td style="text-align: center;">&mu;</td>
+<td style="text-align: left;"><code>&amp;nu;</code></td>
+<td style="text-align: center;">&nu;</td>
+<td style="text-align: left;"><code>&amp;pi;</code></td>
+<td style="text-align: center;">&pi;</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
 </tr>
 <tr>
-<td align="left"><code>&amp;rho;</code></td>
-<td align="center">&rho;</td>
-<td align="left"><code>&amp;nbsp;</code></td>
-<td align="center"><em>non-breaking space</em></td>
-<td align="left"><code>&amp;dash;</code></td>
-<td align="center">&dash;</td>
-<td align="left"></td>
-<td align="center"></td>
+<td style="text-align: left;"><code>&amp;rho;</code></td>
+<td style="text-align: center;">&rho;</td>
+<td style="text-align: left;"><code>&amp;nbsp;</code></td>
+<td style="text-align: center;"><em>non-breaking space</em></td>
+<td style="text-align: left;"><code>&amp;dash;</code></td>
+<td style="text-align: center;">&dash;</td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
 </tr>
 </tbody>
 </table>
@@ -4302,8 +4306,31 @@ For example</p>
 <p>With this option the first table with a caption is numbered &ldquo;1&rdquo;.
 The table number is incremented by 1 for every table with a caption.
 It would be odd for it to be incremented for a table without a caption - as it would leave a gap in the visible numbering.</p>
+<h5 id="controlling-whether-table-captions-have-table-numbers-numberedtablecaptions_1">Controlling Whether Table Captions Have Table Numbers - <code>numberedTableCaptions</code><a class="headerlink" href="#controlling-whether-table-captions-have-table-numbers-numberedtablecaptions_1" title="Permanent link"></a></h5>
+<p><a id="controlling-whether-table-captions-have-table-numbers-numberedtablecaptions"></a></p>
+<p>You can control whether table captions have table numbers:</p>
+<pre><code>numberedTableCaptions: yes
+</code></pre>
+<p>The default is <code>no</code> - as most presentations don&rsquo;t want them.</p>
+<p>With this option the first table with a caption is numbered &ldquo;1&rdquo;.
+The table number is incremented by 1 for every table with a caption.
+It would be odd for it to be incremented for a table without a caption - as it would leave a gap in the visible numbering.</p>
+<h5 id="styling-every-table-caption-defaulttablecaptionclass">Styling Every Table Caption - <code>defaultTableCaptionClass</code><a class="headerlink" href="#styling-every-table-caption-defaulttablecaptionclass" title="Permanent link"></a></h5>
+<p><a id="styling-every-table-caption-defaulttablecaptionclass"></a></p>
+<p>You can give every table caption a class, defined with <a href="#associating-a-class-name-with-a-foreground-colour-with-stylefgcolor"><code>style.fgcolor</code></a>, <code>style.bgcolor</code> or <a href="#associating-a-class-name-with-text-emphasis-with-style-emphasis"><code>style.emphasis</code></a>:</p>
+<pre><code>style.fgcolor.turquoise: 40E0D0
+style.emphasis.turquoise: italic
+defaultTableCaptionClass: turquoise
+</code></pre>
+<p>The caption takes the class, including the &ldquo;Table 1.&rdquo; prefix when <a href="#controlling-whether-table-captions-have-table-numbers-numberedtablecaptions"><code>numberedTableCaptions</code></a> is on.</p>
+<p>A caption is normally italic. With a class it takes the class&rsquo;s styling instead, so add <code>italic</code> with <code>style.emphasis</code>, as above, to keep it italic.</p>
+<p>A <code>&lt;span&gt;</code> element inside a caption keeps its own class. The rest of the caption takes the default class. For example, with the metadata above:</p>
+<pre><code>[Results for &lt;span class="red"&gt;2026&lt;/span&gt;]
+</code></pre>
+<p>shows &ldquo;2026&rdquo; in the <code>red</code> class and the rest in <code>turquoise</code>.</p>
+<p>The default is no class.</p>
 <h5 id="controlling-whether-table-captions-are-above-or-below-the-table-tablecaptionattop">Controlling Whether Table Captions Are Above Or Below The Table - <code>tableCaptionAtTop</code><a class="headerlink" href="#controlling-whether-table-captions-are-above-or-below-the-table-tablecaptionattop" title="Permanent link"></a></h5>
-<p><a-id="controlling-whether-table-captions-are-above-or-below-the-table-tablecaptionattop"></a></p>
+<p>&lt;a-id=&rdquo;controlling-whether-table-captions-are-above-or-below-the-table-tablecaptionattop&rdquo;&gt;</a></p>
 <p>You can specify whether a table&rsquo;s caption is just above the table or just below it.
 For example: </p>
 <pre><code>TableCaptionAtTop: yes
@@ -4480,7 +4507,7 @@ For example:</p>
 <pre><code>cardGraphicPadding: 0.5
 </code></pre>
 <p>will leave a space of 0.5 inches around the graphics and videos. The default is <code>0.1</code>, leaving a 0.1 inch pad around them.</p>
-<p><a id="code-metadata"></></p>
+<p><a id="code-metadata">&lt;/&gt;</p>
 <h4 id="code-metadata">Code Metadata<a class="headerlink" href="#code-metadata" title="Permanent link"></a></h4>
 <p>You can adjust how code slides display their content.</p>
 <p><a id="code-column-count-codecolumns"></a></p>
@@ -4717,26 +4744,26 @@ You can specify a different location with, for example:</p>
 <table>
 <thead>
 <tr>
-<th align="right">Level</th>
-<th align="left">Slide type</th>
+<th style="text-align: right;">Level</th>
+<th style="text-align: left;">Slide type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="right">1</td>
-<td align="left">Presentation title</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Presentation title</td>
 </tr>
 <tr>
-<td align="right">2</td>
-<td align="left">Section title</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Section title</td>
 </tr>
 <tr>
-<td align="right">3</td>
-<td align="left">Content</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Content</td>
 </tr>
 <tr>
-<td align="right">4</td>
-<td align="left">Card</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Card</td>
 </tr>
 </tbody>
 </table>
@@ -4744,26 +4771,26 @@ You can specify a different location with, for example:</p>
 <table>
 <thead>
 <tr>
-<th align="right">Level</th>
-<th align="left">Slide type</th>
+<th style="text-align: right;">Level</th>
+<th style="text-align: left;">Slide type</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="right">2</td>
-<td align="left">Presentation title</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Presentation title</td>
 </tr>
 <tr>
-<td align="right">3</td>
-<td align="left">Section title</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Section title</td>
 </tr>
 <tr>
-<td align="right">4</td>
-<td align="left">Content</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Content</td>
 </tr>
 <tr>
-<td align="right">5</td>
-<td align="left">Card</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Card</td>
 </tr>
 </tbody>
 </table>
@@ -4978,7 +5005,7 @@ The default value is <code>no</code>.</p>
 <ol>
 <li>The section name is derived from the section slide&rsquo;s title. The following characters are passed through to the section name:<ul>
 <li>Alphanumerics</li>
-<li><code>&amp;-+!/</code>;</li>
+<li><code>&amp;&amp;-+!/</code>;</li>
 <li>Spaces</li>
 <li>Asterisks (coded as <code>&amp;lowast;</code>)</li>
 </ul>
@@ -5290,9 +5317,8 @@ For example</p>
 <h3 id="basics">Basics<a class="headerlink" href="#basics" title="Permanent link"></a></h3>
 <p><a id="basics"></a></p>
 <p>It&rsquo;s best not to change the order of the slides in the slide master view and not to delete any elements. If you have a slide template presentation where the necessary slides are in the wrong order you can override where md2pptx picks its slides from. See the table below for metadata items to specify different template slides i.e override what md2pptx expects. Here&rsquo;s an example:</p>
-<div class="highlight"><pre>BlankLayout: 14
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>BlankLayout: 14
+</code></pre></div>
 <p>In this example, the slide in the template presentation to use for blank slides is number 14, with 0 being the first.</p>
 <p>It&rsquo;s probably also not useful to add elements. Take care with moving and resizing elements; It&rsquo;s probably best to experiment to see what effects you get.</p>
 <h3 id="slide-template-sequence">Slide Template Sequence<a class="headerlink" href="#slide-template-sequence" title="Permanent link"></a></h3>
@@ -5301,66 +5327,66 @@ For example</p>
 <table>
 <thead>
 <tr>
-<th align="left">Slide Type</th>
-<th align="left">Origin</th>
-<th align="left">Metadata<br/>Override</th>
-<th align="left">Non-Title Content</th>
+<th style="text-align: left;">Slide Type</th>
+<th style="text-align: left;">Origin</th>
+<th style="text-align: left;">Metadata<br/>Override</th>
+<th style="text-align: left;">Non-Title Content</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="left">Processing Summary</td>
-<td align="left">Original slide from Template</td>
-<td align="left"></td>
-<td align="left">Metadata: Second Shape</td>
+<td style="text-align: left;">Processing Summary</td>
+<td style="text-align: left;">Original slide from Template</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Metadata: Second Shape</td>
 </tr>
 <tr>
-<td align="left">Presentation Title</td>
-<td align="left">Slide Layout 0</td>
-<td align="left">TitleSlideLayout</td>
-<td align="left">Subtitle: Second Shape</td>
+<td style="text-align: left;">Presentation Title</td>
+<td style="text-align: left;">Slide Layout 0</td>
+<td style="text-align: left;">TitleSlideLayout</td>
+<td style="text-align: left;">Subtitle: Second Shape</td>
 </tr>
 <tr>
-<td align="left">Section</td>
-<td align="left">Slide Layout 1</td>
-<td align="left">SectionSlideLayout</td>
-<td align="left">Subtitle: Second Shape</td>
+<td style="text-align: left;">Section</td>
+<td style="text-align: left;">Slide Layout 1</td>
+<td style="text-align: left;">SectionSlideLayout</td>
+<td style="text-align: left;">Subtitle: Second Shape</td>
 </tr>
 <tr>
-<td align="left">Graphic With Title</td>
-<td align="left">Slide Layout 5</td>
-<td align="left">TitleOnlyLayout</td>
-<td align="left">Graphic: New Shape</td>
+<td style="text-align: left;">Graphic With Title</td>
+<td style="text-align: left;">Slide Layout 5</td>
+<td style="text-align: left;">TitleOnlyLayout</td>
+<td style="text-align: left;">Graphic: New Shape</td>
 </tr>
 <tr>
-<td align="left">Graphic Without Title</td>
-<td align="left">Slide Layout 6</td>
-<td align="left">BlankLayout</td>
-<td align="left">Graphic: New Shape</td>
+<td style="text-align: left;">Graphic Without Title</td>
+<td style="text-align: left;">Slide Layout 6</td>
+<td style="text-align: left;">BlankLayout</td>
+<td style="text-align: left;">Graphic: New Shape</td>
 </tr>
 <tr>
-<td align="left">Code</td>
-<td align="left">Slide Layout 5</td>
-<td align="left">TitleOnlyLayout</td>
-<td align="left">Code: New Shape</td>
+<td style="text-align: left;">Code</td>
+<td style="text-align: left;">Slide Layout 5</td>
+<td style="text-align: left;">TitleOnlyLayout</td>
+<td style="text-align: left;">Code: New Shape</td>
 </tr>
 <tr>
-<td align="left">Content</td>
-<td align="left">Slide Layout 2</td>
-<td align="left">ContentSlideLayout</td>
-<td align="left">Bulleted List: Second Shape</td>
+<td style="text-align: left;">Content</td>
+<td style="text-align: left;">Slide Layout 2</td>
+<td style="text-align: left;">ContentSlideLayout</td>
+<td style="text-align: left;">Bulleted List: Second Shape</td>
 </tr>
 <tr>
-<td align="left">Table</td>
-<td align="left">Slide Layout 5</td>
-<td align="left">TitleOnlyLayout</td>
-<td align="left">Table: New Shape</td>
+<td style="text-align: left;">Table</td>
+<td style="text-align: left;">Slide Layout 5</td>
+<td style="text-align: left;">TitleOnlyLayout</td>
+<td style="text-align: left;">Table: New Shape</td>
 </tr>
 <tr>
-<td align="left">Tasks</td>
-<td align="left">Slide Layout 2</td>
-<td align="left">ContentSlideLayout</td>
-<td align="left">Bulleted List: Second Shape</td>
+<td style="text-align: left;">Tasks</td>
+<td style="text-align: left;">Slide Layout 2</td>
+<td style="text-align: left;">ContentSlideLayout</td>
+<td style="text-align: left;">Bulleted List: Second Shape</td>
 </tr>
 </tbody>
 </table>
@@ -5447,7 +5473,7 @@ Use only code you directly write (or, of known provenance, embedded with <a href
 <pre><code>```
 </code></pre>
 <p>This is like an ordinary code block but with the addition of <code>run-python</code> on the opening line.</p>
-<p>You could code your python in a separate file and embed it with <a href="https://github.com/MartinPacker/mdpre">mdpre&rsquo;s</a>&lsquo;s <code>=include</code> capability. That would be especially useful if you embed the same code in multiple slides or presentations.</p>
+<p>You could code your python in a separate file and embed it with <a href="https://github.com/MartinPacker/mdpre">mdpre&rsquo;s</a>&rsquo;s <code>=include</code> capability. That would be especially useful if you embed the same code in multiple slides or presentations.</p>
 <p><a id="importing-python-from-a-file"></a></p>
 <h4 id="importing-python-from-a-file">Importing Python From A File<a class="headerlink" href="#importing-python-from-a-file" title="Permanent link"></a></h4>
 <p>The simplest way to import python from a file is to start with this line:</p>
@@ -5771,41 +5797,40 @@ The checklist items can be indented and can, optionally, be coloured to reflect 
 <p>This function is called by <a href="#runpythonchecklistfromcsv"><code>RunPython.checklistFromCSV</code></a>.
 In turn it calls <a href="#runpythondochecklistchecks"><code>RunPython.doChecklistChecks</code></a> to do the actually placement of checkmarks.</p>
 <p>Here is an example of a checklist array:</p>
-<div class="highlight"><pre>[
-  [&#39;Retrieved data&#39;, &quot;Yes&quot;, 1],
-  [&#39;Built databases&#39;, &quot;No&quot;, 1],
-  [&#39;Analysis&#39;, &quot;Unset&quot;, 1],
-  [&#39;Architectural Introduction&#39;, &quot;Unset&quot;, 2],
-  [&#39;CPU&#39;, &quot;Unset&quot;, 2],
-  [&#39;Memory and I/O&#39;, &quot;Unset&quot;, 2],
-  [&#39;WLM&#39;, &quot;Unset&quot;, 2],
-  [&#39;Parallel Sysplex&#39;, &quot;Unset&quot;, 2],
-  [&#39;DDF&#39;, &quot;Unset&quot;, 2],
-  [&#39;Batch&#39;, &quot;Unset&quot;, 2],
-  [&#39;Workshop&#39;, &quot;Unset&quot;, 1],
-  [&#39;Executive Summary&#39;, &quot;Unset&quot;, 1]
+<div class="highlight"><pre><span></span><code>[
+  ['Retrieved data', "Yes", 1],
+  ['Built databases', "No", 1],
+  ['Analysis', "Unset", 1],
+  ['Architectural Introduction', "Unset", 2],
+  ['CPU', "Unset", 2],
+  ['Memory and I/O', "Unset", 2],
+  ['WLM', "Unset", 2],
+  ['Parallel Sysplex', "Unset", 2],
+  ['DDF', "Unset", 2],
+  ['Batch', "Unset", 2],
+  ['Workshop', "Unset", 1],
+  ['Executive Summary', "Unset", 1]
 ]
-</pre></div>
-
+</code></pre></div>
 <p>In this example the checklist items are plain text.
 They can be more complex than that, perhaps with some words bolded or wrapped in a <code>&lt;span&gt;</code> element.
 To do this simply ensure the first element of each item has the appropriate markup.
 For example:
-<div class="highlight"><pre>[
-  [&#39;Retrieved data&#39;, &quot;Yes&quot;, 1],
-  [&#39;Built databases&#39;, &quot;No&quot;, 1],
-  [&#39;Analysis&#39;, &quot;Unset&quot;, 1],
-  [&#39;Architectural Introduction&#39;, &quot;Unset&quot;, 2],
-  [&#39;CPU&#39;, &quot;Unset&quot;, 2],
-  [&#39;Memory and I/O&#39;, &quot;Unset&quot;, 2],
-  [&#39;WLM&#39;, &quot;Unset&quot;, 2],
-  [&#39;Parallel Sysplex&#39;, &quot;Unset&quot;, 2],
-  [&#39;&lt;span class=&quot;optional&quot;&gt;DDF&lt;/span&gt;&#39;, &quot;Unset&quot;, 2],
-  [&#39;Batch&#39;, &quot;Unset&quot;, 2],
-  [&#39;Workshop&#39;, &quot;Unset&quot;, 1],
-  [&#39;&lt;span class=&quot;Important&quot;&gt;Executive Summary&lt;/span&gt;&#39;, &quot;Unset&quot;, 1]
+<div class="highlight"><pre><span></span><code>[
+  ['Retrieved data', "Yes", 1],
+  ['Built databases', "No", 1],
+  ['Analysis', "Unset", 1],
+  ['Architectural Introduction', "Unset", 2],
+  ['CPU', "Unset", 2],
+  ['Memory and I/O', "Unset", 2],
+  ['WLM', "Unset", 2],
+  ['Parallel Sysplex', "Unset", 2],
+  ['&lt;span class="optional"&gt;DDF&lt;/span&gt;', "Unset", 2],
+  ['Batch', "Unset", 2],
+  ['Workshop', "Unset", 1],
+  ['&lt;span class="Important"&gt;Executive Summary&lt;/span&gt;', "Unset", 1]
 ]
-</pre></div></p>
+</code></pre></div></p>
 <p><a id="runpythondochecklistchecks"></a></p>
 <h5 id="runpythondochecklistchecks">RunPython.doChecklistChecks<a class="headerlink" href="#runpythondochecklistchecks" title="Permanent link"></a></h5>
 <p>This function adds check marks to the checklist items and, optionally, colours them to reflect their state.</p>
@@ -6196,20 +6221,19 @@ RunPython.checklistFromCSV(slide, renderingRectangle, "tasks.csv")
 <p>Checklists can be more sophisticated than this simple example shows.
 If you add a third column you can specify an indentation level for each checklist item.
 Here is such a CSV file:</p>
-<div class="highlight"><pre>&quot;Retrieved data&quot;,&quot;Yes&quot;,1
-&quot;Built databases&quot;,&quot;&quot;,1
-&quot;Analysis&quot;,&quot;&quot;,1
-&quot;Architectural Introduction&quot;,&quot;&quot;,2
-&quot;CPU&quot;,&quot;&quot;,2
-&quot;Memory and I/O&quot;,&quot;&quot;,2
-&quot;WLM&quot;,&quot;&quot;,2
-&quot;Parallel Sysplex&quot;,&quot;&quot;,2
-&quot;DDF&quot;,&quot;&quot;,2
-&quot;Batch&quot;,&quot;&quot;,2
-&quot;Workshop&quot;,&quot;&quot;,1
-&quot;Executive Summary&quot;,&quot;&quot;
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>"Retrieved data","Yes",1
+"Built databases","",1
+"Analysis","",1
+"Architectural Introduction","",2
+"CPU","",2
+"Memory and I/O","",2
+"WLM","",2
+"Parallel Sysplex","",2
+"DDF","",2
+"Batch","",2
+"Workshop","",1
+"Executive Summary",""
+</code></pre></div>
 <p>You&rsquo;ll notice the &ldquo;Executive Summary&rdquo; row doesn&rsquo;t have a third cell.
 This leads to the item not being indented.
 All the other items have a third cell.
@@ -6263,21 +6287,19 @@ It calls <code>RunPython.annotationsFromCSV</code> with two parameters:</p>
 <li>The annotations CSV file.</li>
 </ul>
 <p>In this example you probably want to add the dynamic metadata line below the title line:</p>
-<div class="highlight"><pre>&lt;!-- md2pptx: contentsplit: 1 0 --&gt;
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>&lt;!-- md2pptx: contentsplit: 1 0 --&gt;
+</code></pre></div>
 <p>This will ensure no space is reserved on the slide for the Python code, just for the bulleted list.</p>
 <p>Here is a sample Annotations CSV file:</p>
-<div class="highlight"><pre>&quot;1.0&quot;,&quot;2.0&quot;,&quot;2.0&quot;,&quot;2.0&quot;,&quot;Hello from Annotations&quot;,&quot;#FF0000&quot;
-&quot;1.0&quot;,&quot;6.0&quot;,&quot;2.0&quot;,&quot;2.0&quot;,&quot;Hello again from Annotations&quot;,&quot;ACCENT 3&quot;
-&quot;3.0&quot;,&quot;4.0&quot;,&quot;5.0&quot;,&quot;6.0&quot;,&quot;-&gt;&quot;
-&quot;6.0&quot;,&quot;4.0&quot;,&quot;1.0&quot;,&quot;1.0&quot;,&quot;!block.png&quot;
-&quot;4.0&quot;,&quot;3.0&quot;,&quot;5.0&quot;,&quot;6.0&quot;,&quot;&lt;-&quot;,&quot;#FF0000&quot;
-&quot;5.0&quot;,&quot;2.0&quot;,&quot;5.0&quot;,&quot;6.0&quot;,&quot;-&quot;,&quot;ACCENT 4&quot;
-&quot;7.0&quot;,&quot;2.0&quot;,&quot;2.0&quot;,&quot;0.75&quot;,&quot;[]&quot;,&quot;Fred&quot;,&quot;&quot;,&quot;ACCENT 4&quot;
-&quot;8.0&quot;,&quot;3.0&quot;,&quot;2.0&quot;,&quot;0.5&quot;,&quot;()&quot;,&quot;Jim&quot;,&quot;#00FF00&quot;,&quot;#FF0000&quot;
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>"1.0","2.0","2.0","2.0","Hello from Annotations","#FF0000"
+"1.0","6.0","2.0","2.0","Hello again from Annotations","ACCENT 3"
+"3.0","4.0","5.0","6.0","-&gt;"
+"6.0","4.0","1.0","1.0","!block.png"
+"4.0","3.0","5.0","6.0","&lt;-","#FF0000"
+"5.0","2.0","5.0","6.0","-","ACCENT 4"
+"7.0","2.0","2.0","0.75","[]","Fred","","ACCENT 4"
+"8.0","3.0","2.0","0.5","()","Jim","#00FF00","#FF0000"
+</code></pre></div>
 <p>You can see the first four cells are dimensions and the fifth an &ldquo;annotation code&rdquo;:</p>
 <ul>
 <li>The first two lines are character strings, one with an RGB colour and the other with a theme colour.</li>
@@ -6296,7 +6318,6 @@ It calls <code>RunPython.annotationsFromCSV</code> with two parameters:</p>
 Assistance in this regard would be welcomed.</p>
 <p>Here is an example of the AppleScript md2pptx can generate:</p>
 <style>.hljs-meta{color:#5C2699;}.hljs-doctag{color:#AA0D91;}.hljs-quote{color:#C41A16;}.hljs{padding:0.5em;overflow-x:auto;color:#000000;display:block;}.hljs-strong{font-weight:bold;}.hljs-selector-id{color:#C41A16;}.hljs-subst{color:#000000;}.hljs-template-tag{color:#C41A16;}.hljs-function{color:#5C2699;}.hljs-bullet{color:#AA0D91;}.hljs-type{color:#5C2699;}.hljs-name{color:#AA0D91;}.hljs-meta-keyword{color:#057CB0;}.hljs-title{color:#057CB0;font-weight:bold;}.hljs-section{font-weight:bold;color:#057CB0;}.hljs-string{color:#C41A16;}.hljs-link{color:#057CB0;}.hljs-code{color:#AA0D91;}.hljs-attribute{color:#5C2699;}.hljs-variable{color:#057CB0;}.hljs-selector-attr{color:#057CB0;}.hljs-number{color:#057CB0;}.hljs-keyword{color:#AA0D91;}.hljs-built_in{color:#AA0D91;}.hljs-selector-pseudo{color:#057CB0;}.hljs-deletion{color:#C41A16;}.hljs-selector-class{color:#C41A16;}.hljs-symbol{color:#057CB0;}.hljs-attr{color:#5C2699;}.hljs-literal{color:#AA0D91;}.hljs-addition{color:#AA0D91;}.hljs-emphasis{font-style:italic;}.hljs-regexp{color:#057CB0;}.hljs-template-variable{color:#057CB0;}.hljs-selector-tag{color:#AA0D91;}.hljs-comment{color:#707F8C;}</style>
-
 <pre><code class="hljs" style="background:#FFFFFF;border-radius:8px"><span class="hljs-keyword">tell</span> <span class="hljs-built_in">application</span> <span class="hljs-string">"Microsoft PowerPoint"</span>
     <span class="hljs-keyword">set</span> activePresentation <span class="hljs-keyword">to</span> full <span class="hljs-built_in">name</span> <span class="hljs-keyword">of</span> active presentation
     <span class="hljs-keyword">if</span> activePresentation <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">missing value</span>
@@ -6317,7 +6338,6 @@ Assistance in this regard would be welcomed.</p>
     <span class="hljs-built_in">activate</span>
 <span class="hljs-keyword">end</span> <span class="hljs-keyword">tell</span>
 </code></pre>
-
 <p><strong>Notes</strong></p>
 <ol>
 <li>md2pptx is not sensitive to what platform a presentation and script file is generated on. You could, for example, create and AppleScript file on a Raspberry Pi and run it on a Mac.
@@ -6374,17 +6394,16 @@ It is only used when the script is run and the presentation is open in the front
 <pre><code>&lt;!-- md2pptx: bookmark --&gt;
 </code></pre>
 <p>The advantage of this method is you can move the bookmark as you develop your presentation by moving the line:</p>
-<div class="highlight"><pre> ### Page Seven
+<div class="highlight"><pre><span></span><code> ### Page Seven
  &lt;!-- md2pptx: bookmark --&gt;
 
  ...
 
  ### Page Eight
  ...
-</pre></div>
-
+</code></pre></div>
 <p>Move the line to bookmark the next page:</p>
-<div class="highlight"><pre> ### Page Seven
+<div class="highlight"><pre><span></span><code> ### Page Seven
 
  ...
 
@@ -6392,20 +6411,19 @@ It is only used when the script is run and the presentation is open in the front
  &lt;!-- md2pptx: bookmark --&gt;
 
  ...
-</pre></div>
-
+</code></pre></div>
 <p>When the script is run and the presentation is open the appropriate page will be displayed.</p>
 <h3 id="inserting-slides-from-other-presentations">Inserting Slides From Other presentations<a class="headerlink" href="#inserting-slides-from-other-presentations" title="Permanent link"></a></h3>
 <p>md2pptx can insert slides from other presentations - as an AppleScript postprocessing step.</p>
 <p>md2pptx installs a helper script - <code>copyPresentation.applescript</code> - in the <code>applescript</code> subdirectory.
 When directed to md2pptx plants calls to the <code>copySlides</code> routine in this file and adds the code from this file to the generated AppleScript.</p>
 <p>Consider the slide</p>
-<p><div class="highlight"><pre> ### A Heading
+<p><div class="highlight"><pre><span></span><code> ### A Heading
  &lt;!-- md2pptx: asinsertpresentation: source.pptx --&gt;
 
  * Some bullet
  * Some other bullet
-</pre></div>
+</code></pre></div>
 The <code>asinsertpresentation</code> dynamic metadata item directs md2pptx to plant a call to <code>copySlides</code> with appropriate arguments to insert the slides in <code>source.pptx</code> in the right place.</p>
 <h3 id="prologue-epilogue-files">Prologue &amp; Epilogue Files<a class="headerlink" href="#prologue-epilogue-files" title="Permanent link"></a></h3>
 <p>You can specify that md2pptx copy in AppleScript before the generated code and also after it.</p>

@@ -149,6 +149,7 @@ As you can see in the [change log](#change-log), md2pptx is frequently updated -
 			* [Controlling Whether Empty Table Cells Cause Column Spanning - `SpanCells`](#controlling-whether-empty-table-cells-cause-column-spanning-spancells)
 			* [Controlling Whether Tables Have Drop Shadows - `tableShadow`](#controlling-whether-tables-have-drop-shadows-tableshadow)
 			* [Controlling Whether Table Captions Have Table Numbers - `numberedTableCaptions`](#controlling-whether-table-captions-have-table-numbers-numberedtablecaptions)
+			* [Controlling Whether Table Captions Have Table Numbers - `numberedTableCaptions`](#controlling-whether-table-captions-have-table-numbers-numberedtablecaptions)
 			* [Styling Every Table Caption - `defaultTableCaptionClass`](#styling-every-table-caption-defaulttablecaptionclass)
 			* [Controlling Whether Table Captions Are Above Or Below The Table - `tableCaptionAtTop`](#controlling-whether-table-captions-are-above-or-below-the-table-tablecaptionattop)
 			* [Controlling A Table Caption's Height - `tableCaptionHeight`](#controlling-a-table-captions-height-tablecaptionheight)
@@ -561,9 +562,11 @@ To quote from the python-pptx license statement:
 	THE SOFTWARE.
 
 ## Change Log
+<a id="change-log"></a>
 
 |Level|Date|What|
 |:-|-:|:-|
+|7.1.1|22&nbsp;December&nbsp;2026|@ADAMAMZAR added the [`DefaultTableCaptionClass`](#styling-every-table-caption-defaulttablecaptionclass) metadata item - per [Issue 250](https://github.com/MartinPacker/md2pptx/issues/250)|
 |7.1|31&nbsp;August&nbsp;2026|@troutrot added the [`textLanguage`](#text-language-textlanguage) metadata item ([Issue 243](https://github.com/MartinPacker/md2pptx/issues/243))&comma; [Inline LaTeX](#inline-maths) support ([Issue 242](https://github.com/MartinPacker/md2pptx/issues/242))&comma; and the [`useTemplateLayout`](#ensuring-a-slides-layout-follows-the-template-usetemplatelayout) metadata item ([Issue 222](https://github.com/MartinPacker/md2pptx/issues/222)).<br/>Added [`dashesAreBullets`](#dashes-as-bullets-dashesarebullets) to allow dashes to be used in bulleted lists (per [Issue 240](https://github.com/MartinPacker/md2pptx/issues/240)).|
 |7.0|17&nbsp;August&nbsp;2026|@troutrot fixed [Issue 231](https://github.com/MartinPacker/md2pptx/issues/231) where metadata couldn't contain colons&comma; added [LaTeX](#latex) support ([Issue 225](https://github.com/MartinPacker/md2pptx/issues/231) and [Issue 233](https://github.com/MartinPacker/md2pptx/issues/233))&comma; and introduced optional "on the slide" footnotes [Issue 232](https://github.com/MartinPacker/md2pptx/issues/232)).<br/>Added a sample post-install script ([Issue 235](https://github.com/MartinPacker/md2pptx/issues/235)).<br/>@ramgao enhanced the XSL finding logic ([Issue 237]([https://github.com/MartinPacker/md2pptx/issues/237)).|
 |6.3.3|9&nbsp;August&nbsp;2026|Enhanced slide footers: [Issue 213](https://github.com/MartinPacker/md2pptx/issues/213).<br/>@maayanmatsliah-tech refactored `parseThemeColour`: [Issue 214](https://github.com/MartinPacker/md2pptx/issues/214).<br/>Make `parseThemeColour` handle bad theme colour specification better: [Issue 215](https://github.com/MartinPacker/md2pptx/issues/215).<br/>@troutrot fixed Issues [217](https://github.com/MartinPacker/md2pptx/pull/217)&comma; [218](https://github.com/MartinPacker/md2pptx/pull/218)&comma; [219](https://github.com/MartinPacker/md2pptx/pull/219)&comma; and [221](https://github.com/MartinPacker/md2pptx/issues/221)/[223](https://github.com/MartinPacker/md2pptx/pull/223).<br/>@Adichapati fixed [Issue 220](https://github.com/MartinPacker/md2pptx/pull/220).<br>Improved &amp; fixed Abstract Slides ([Issue 229](https://github.com/MartinPacker/md2pptx/pull/229)).<br/>Fixed issue [230](https://github.com/MartinPacker/md2pptx/issues/230) - Taskpaper issue.<br/><br/>**Note:** md2pptx now only supports Python 3.11 or later. A warning message is displayed if your Python version is less than this.|
@@ -647,7 +650,7 @@ To quote from the python-pptx license statement:
 |2.2.2|22&nbsp;July&nbsp;2021|Fixed bug where code blocks not initialised to none on starting a new slide|
 |2.2.1|19&nbsp;July&nbsp;2021|Added `AdjustTitles` - to control whether md2pptx adjusts slide title positions and sizes. Made slide notes work again.|
 |2.2|20&nbsp;June&nbsp;2021|Added `IndentSpaces` - to control&comma; including dynamically&comma; how many spaces represent a single level of list indentation.|
-|2.1|21&nbsp;May&nbsp;2021|Added `&lambda;`&comma; `&mu;`&comma; `&nu;`&comma; `&pi`&comma; `&rho`.; Allow more than one table or code block on a slide.|
+|2.1|21&nbsp;May&nbsp;2021|Added `&lambda;`&comma; `&mu;`&comma; `&nu;`&comma; `&comma;&; `&rho`.; Allow more than one table or code block on a slide.|
 |2.0.2|3&nbsp;May&nbsp;2021|A single code block can share a slide with a list block or a table / graphics block|
 |2.0.1|1&nbsp;May&nbsp;2021|Added `&times;`&comma; `&percnt;`&comma; `&divide;`&comma; `&forall;`&comma; `&exist;`. Fixed 'three up graphic' layout bug.|
 |2.0|11&nbsp;April&nbsp;2021|Two slide content elements on a slide&comma; involving a major restructuring of the slide layout engine.|
@@ -2722,6 +2725,19 @@ With this option the first table with a caption is numbered "1".
 The table number is incremented by 1 for every table with a caption.
 It would be odd for it to be incremented for a table without a caption - as it would leave a gap in the visible numbering.
 
+##### Controlling Whether Table Captions Have Table Numbers - `numberedTableCaptions`
+<a id="controlling-whether-table-captions-have-table-numbers-numberedtablecaptions"></a>
+
+You can control whether table captions have table numbers:
+
+    numberedTableCaptions: yes
+    
+The default is `no` - as most presentations don't want them.
+
+With this option the first table with a caption is numbered "1".
+The table number is incremented by 1 for every table with a caption.
+It would be odd for it to be incremented for a table without a caption - as it would leave a gap in the visible numbering.
+
 ##### Styling Every Table Caption - `defaultTableCaptionClass`
 <a id="styling-every-table-caption-defaulttablecaptionclass"></a>
 
@@ -3669,7 +3685,7 @@ The default is `no`.
 
 1. The section name is derived from the section slide's title. The following characters are passed through to the section name:
     * Alphanumerics
-    * `&-+!/`;
+    * `&&-+!/`;
     * Spaces
     * Asterisks (coded as `&lowast;`)
 2. In testing only PowerPoint has demonstrated the ability to display collapsible sections. Neither LibreOffice nor Keynote showed any understanding of collapsible sections, though both otherwise loaded the test presentation fine.
