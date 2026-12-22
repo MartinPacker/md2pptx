@@ -8,8 +8,8 @@ First argument is file to write to
 Reads from stdin
 """
 
-md2pptx_level = "7.1.1"
-md2pptx_date = "2 December, 2026"
+md2pptx_level = "7.1.1+"
+md2pptx_date = "22 December, 2026"
 
 minimumPython = (3, 11)
 minimumPythonString = f"{minimumPython[0]}.{minimumPython[1]}"
@@ -99,6 +99,38 @@ try:
     
 except:
     have_latex2mathml = False
+
+seen_lexers = {}
+
+try:
+    import pygments
+    have_pygments = True
+
+    # Build dictionary of names / aliases and their lexer classes
+    from pygments.lexers import get_all_lexers, find_lexer_class_by_name
+    
+    for l in get_all_lexers():
+        name, aliases, _ , _ = l
+        
+        # name
+        lowerName = name.lower()
+        try:
+            c = find_lexer_class_by_name(name)
+            seen_lexers[lowerName] = c
+        except:
+            pass
+        
+        # aliases of the name
+        for alias in aliases:
+            lowerName = alias.lower()
+            try:
+                 c = find_lexer_class_by_name(alias)
+                 seen_lexers[lowerName] = c
+            except:
+                pass
+            
+except:
+    have_pygments = False
 
 namespaceURL = {
     "mc":  "http://schemas.openxmlformats.org/markup-compatibility/2006",
@@ -4943,6 +4975,11 @@ if have_latex2mathml:
     print("  latex2mathml: " + latex2mathml.__version__)
 else:
     print("  latex2mathml: Not Installed")
+
+if have_pygments:
+    print("  Pygments: " + pygments.__version__)
+else:
+    print("  Pygments: Not Installed")
 
 print("\nInternal Dependencies:")
 print(f"\n  funnel: {funnel.version}")
