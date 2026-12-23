@@ -95,3 +95,16 @@ applescriptLines = []
 global tableNumber
 tableNumber = 1
 
+######################################################################################
+#                                                                                    #
+# Pygments names & classes                                                           #
+#                                                                                    #
+######################################################################################
+
+global have_pygments
+have_pygments = False
+
+global seen_lexers
+seen_lexers = {}
+
+
