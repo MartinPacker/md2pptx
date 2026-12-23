@@ -49,6 +49,7 @@ import uuid
 import funnel
 import runPython
 import pptx_math
+import pptx_code
 from card import Card
 from rectangle import Rectangle
 from colour import *
@@ -102,7 +103,7 @@ except:
 
 try:
     import pygments
-    have_pygments = True
+    globals.have_pygments = True
 
     # Build dictionary of names / aliases and their lexer classes
     from pygments.lexers import get_all_lexers, find_lexer_class_by_name
@@ -114,7 +115,7 @@ try:
         lowerName = name.lower()
         try:
             c = find_lexer_class_by_name(name)
-            seen_lexers[lowerName] = c
+            globals.seen_lexers[lowerName] = c
         except:
             pass
         
@@ -123,7 +124,7 @@ try:
             lowerName = alias.lower()
             try:
                  c = find_lexer_class_by_name(alias)
-                 seen_lexers[lowerName] = c
+                 globals.seen_lexers[lowerName] = c
             except:
                 pass
             
@@ -1702,6 +1703,10 @@ def handleMath(prs, slide, renderingRectangle, codeLines, codeType):
     m = pptx_math.PptxMath()
     m.run(prs, slide, renderingRectangle, codeLines, codeType)
 
+def handleCode(prs, slide, renderingRectangle, codeLines, codeType):
+    c = pptx_code.PptxCode()
+    c.run(prs, slide, renderingRectangle, codeLines, codeType)
+
 def createCodeBlock(slideInfo, slide, renderingRectangle, codeBlockNumber):
     monoFont = globals.processingOptions.getCurrentOption("monoFont")
     baseTextSize = globals.processingOptions.getCurrentOption("baseTextSize")
@@ -1759,6 +1764,11 @@ def createCodeBlock(slideInfo, slide, renderingRectangle, codeBlockNumber):
             elif codeType.startswith("math") or codeType.startswith("maths"):
                 handleMath(prs, slide, renderingRectangle, codeLines[1:-1], codeType)
 
+                return slide
+
+            elif codeType in globals.seen_lexers.keys():
+                handleCode(prs, slide, renderingRectangle, codeLines[1:-1], codeType)
+                
                 return slide
 
             else:
@@ -4974,7 +4984,7 @@ if have_latex2mathml:
 else:
     print("  latex2mathml: Not Installed")
 
-if have_pygments:
+if globals.have_pygments:
     print("  Pygments: " + pygments.__version__)
 else:
     print("  Pygments: Not Installed")
