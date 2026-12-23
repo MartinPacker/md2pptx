@@ -5,7 +5,7 @@ colour
 from pptx.dml.color import RGBColor, MSO_THEME_COLOR
 import re
 
-RGBRegex = re.compile("#([0-9a-fA-F]{6})")
+RGBRegex = re.compile("#([0-9a-fA-F]{3,6})")
 
 _THEME_COLOUR_MAP = {
     "NONE": MSO_THEME_COLOR.NOT_THEME_COLOR,
@@ -58,7 +58,14 @@ def parseColour(value):
 def parseRGB(str):
     if RGBmatch := RGBRegex.match(str):
         # Matches
-        return (True, RGBmatch.group(1))
+        g1 = RGBmatch.group(1)
+        
+        if len(g1) == 6:
+            # Full-length RGB value
+            return (True, g1)
+        else:
+            # Shorthand for when digits are repeated in each of R, G, and B
+            return(True, (g1[0] * 2) + (g1[1] * 2) +(g1[2] * 2))
     else:
         return (False, "")
 

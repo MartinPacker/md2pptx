@@ -1701,11 +1701,13 @@ def handleRunPython(pythonType, prs, slide, renderingRectangle, codeLinesOrFile,
 
 def handleMath(prs, slide, renderingRectangle, codeLines, codeType):
     m = pptx_math.PptxMath()
+
     m.run(prs, slide, renderingRectangle, codeLines, codeType)
 
 def handleCode(prs, slide, renderingRectangle, codeLines, codeType):
     c = pptx_code.PptxCode()
-    c.run(prs, slide, renderingRectangle, codeLines, codeType)
+
+    return c.run(prs, slide, renderingRectangle, codeLines, codeType)
 
 def createCodeBlock(slideInfo, slide, renderingRectangle, codeBlockNumber):
     monoFont = globals.processingOptions.getCurrentOption("monoFont")
@@ -1718,12 +1720,15 @@ def createCodeBlock(slideInfo, slide, renderingRectangle, codeBlockNumber):
     # Figure out code slide type
     if codeLines[0].startswith("<pre"):
         codeType = "pre"
+
     elif codeLines[0].startswith("<code"):
         codeType = "code"
+
     elif codeLines[0].startswith("```"):
         if codeLines[0] == "```":
             # Plain backticks
             codeType = "backticks"
+
         else:
             # Some other type - such as GraphViz .dot
             codeTypeRaw = codeLines[0][3:].strip()
@@ -1767,10 +1772,10 @@ def createCodeBlock(slideInfo, slide, renderingRectangle, codeBlockNumber):
                 return slide
 
             elif codeType in globals.seen_lexers.keys():
-                handleCode(prs, slide, renderingRectangle, codeLines[1:-1], codeType)
-                
-                return slide
+                codeLines = handleCode(prs, slide, renderingRectangle, codeLines[1:-1], codeType)
 
+                codeType = "pygments"
+                
             else:
                 # Some other type with backticks
                 codeType = "backticks"
@@ -1856,14 +1861,16 @@ def createCodeBlock(slideInfo, slide, renderingRectangle, codeBlockNumber):
     )
 
     # Add code
-    if codeType == "pre":
+    if codeType in ["pre", "pygments"]:
         # span elements want special handling
         for codeLine in codeLines:
             # Resolve eg entity references
             codeLine = resolveSymbols(codeLine)
-
+            
+ 
             # Split the line - and maybe there are spans
             spanFragments = codeLine.split("<span ")
+
             if len(spanFragments) > 1:
                 textArray = []
                 # Break line down into what will become runs
@@ -1931,7 +1938,11 @@ def createCodeBlock(slideInfo, slide, renderingRectangle, codeBlockNumber):
 
                     if spanText != "":
                         run = p.add_run()
-                        run.text = spanText
+                        if codeType == "pygments":
+                            run.text = spanText.replace(u"\uFDE2", ">").replace(u"\uFDE1", "<")
+                        else:
+                            # Is pre
+                            run.text = spanText
                         font = run.font
                         font.name = monoFont
 
