@@ -9,7 +9,7 @@ Reads from stdin
 """
 
 md2pptx_level = "7.1.1+"
-md2pptx_date = "23 December, 2026"
+md2pptx_date = "24 December, 2026"
 
 minimumPython = (3, 11)
 minimumPythonString = f"{minimumPython[0]}.{minimumPython[1]}"
@@ -127,7 +127,7 @@ try:
                  globals.seen_lexers[lowerName] = c
             except:
                 pass
-            
+        
 except:
     pass
 
@@ -139,6 +139,14 @@ namespaceURL = {
     "a":   "http://schemas.openxmlformats.org/drawingml/2006/main",
     "r":   "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 }
+
+def getClass(filename, className):
+    import importlib
+
+    module = importlib.import_module(filename)
+    my_class = getattr(module, className)
+    
+    return my_class
 
 def showRenderingRectangle(slide, renderingRectangle):
     rr = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,
@@ -5901,6 +5909,14 @@ for line in metadata_lines:
             # Assumed "px" on the end
             value2 = value[:-2]
             globals.fontsizes[spanClass] = value2
+
+    elif name.startswith("customlexer."):
+        lexerName = name[12:]
+        firstSpace = value.index(" ")
+        lexerClassname = value[:firstSpace]
+        lexerFilename = value[firstSpace:].strip()
+        
+        globals.seen_lexers[lexerName] = getClass(lexerFilename, lexerClassname)
 
     elif name in ["codeforeground", "codebackground"]:
         globals.processingOptions.setOptionValues(name, value)

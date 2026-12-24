@@ -18,7 +18,9 @@ class PptxCode:
         
 
         from pygments import highlight
-        from pygments.lexers import PythonLexer
+        
+        myLexer = globals.seen_lexers[codeType]
+
         from pygments.formatters import HtmlFormatter
 
         # Create a formatter and set parameters to control it
@@ -26,8 +28,7 @@ class PptxCode:
         formatter.noclasses = True
         formatter.nowrap = True
         
-        
         # Do the syntax highlighting and split into array on newlines
-        augmentedLines = highlight(code, PythonLexer(), formatter)
+        augmentedLines = highlight(code, myLexer(), formatter)
         
         return augmentedLines.split("\n")

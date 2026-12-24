@@ -107,4 +107,3 @@ have_pygments = False
 global seen_lexers
 seen_lexers = {}
 
-
