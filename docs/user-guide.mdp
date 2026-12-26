@@ -918,6 +918,8 @@ To do this you use the `class` attribute:
 
 =include latex.mdp
 
+=include pygments.mdp
+
 ### Task List Slides
 <a id="task-list-slides"></a>
 

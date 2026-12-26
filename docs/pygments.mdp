@@ -1,0 +1,81 @@
+### Syntax Colouring With Pygments
+<a id="syntax-colouring-with-pygments"></a>
+
+To use md2pptx's built-in code syntax colouring support you must have the [Pygments](https://pygments.org/) Python package installed.
+If the prerequisites are met you can highlight syntax in code blocks.
+
+Pygments includes support for syntax colouring a large number of programming languages and data formats.
+During development of md2pptx's support for Pygments the following syntaxes were tested:
+
+* Javascript
+* Python
+* JSON
+* XML
+
+Each of these uses its own *lexer* - named `javascript`, `python`, `json`, and `xml` respectively.
+
+With md2pptx's support Pygments generates annotations using CSS `<span style=` syntax.
+These are interpreted by md2pptx in the usual way.
+(CSS classes are not used.)
+
+Here is a simple example of a slide with a Python code fragment.
+This is coloured using the built-in `python` lexer:
+
+    ### A Python Slide
+    
+    ``` python
+    for i in range(10):
+        sys.stdout.write(f"{i}\n")
+    ```
+
+The lexer is specified after the opening triple backticks.
+If the lexer is not supported a message will be displayed and syntax colouring will be turned off in the code block.
+
+The list of built in lexers is [here](https://pygments.org/docs/lexers/).
+
+You can add to the list of available lexers.
+To do this
+
+1. Write or obtain a package implementing the lexer you want.
+1. Specify the lexer with metadata - as described in [Specifying A Custom Lexer with `customLexer.`](#specifying-a-custom-lexer-with-custom-lexer)
+1. When coding the code block you want to colour specify the lexer by name.
+
+#### Specifying A Custom Lexer with `customLexer.`
+<a id="specifying-a-custom-lexer-with-custom-lexer"></a>
+
+You might want to specify a non-standard lexer for the following reasons:
+
+* The language or data format might not be supported by the standard lexers.
+* You might want to adjust how a standard lexer does syntax colouring.
+
+This section's example is the latter.
+
+The built-in Python lexer doesn't colour arbitrary names.
+This example colours a few additional ones:
+
+    from pygments.lexers.python import PythonLexer
+    from pygments.token import Name, Keyword
+    
+    class MyPythonLexer(PythonLexer):
+        EXTRA_KEYWORDS = set(('sys', 'stdout', 'stderr', 'stdin', 'write'))
+    
+        def get_tokens_unprocessed(self, text):
+            for index, token, value in PythonLexer.get_tokens_unprocessed(self, text):
+                if token is Name and value in self.EXTRA_KEYWORDS:
+                    yield index, Name.Function, value
+                    # yield index, Keyword.Pseudo, value
+                else:
+                    yield index, token, value
+
+If you save this in `myPythonLexer.py` in the md2pptx install directory you can replace the standard Python lexer with the following metadata item:
+
+    customLexer.python: MyPythonLexer myPythonLexer
+
+Now the code block above will be coloured using the custom lexer.
+In particular `sys`, `stdout`, and `write` will be rendered in blue.
+
+**Notes**
+
+* The custom lexer subclasses the built-in `PythonLexer` lexer class.
+* md2pptx uses the built-in `HtmlFormatter` formatter class, with some option defaults overridden.
+

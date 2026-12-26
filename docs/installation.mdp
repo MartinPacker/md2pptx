@@ -25,6 +25,7 @@ Package,PIP Command,Function,Mac OS Homebrew Command
 CairoSVG,`pip3 install cairosvg`,SVG graphics support,`brew install cairo`
 GraphViz,`pip3 install graphviz`,Graphviz / DOT diagrams,`brew install graphviz`
 latex2mathml,`pip3 install latex2mathml`,LaTeX formulae,Not Applicable
+pygments,`pip3 install pygments`,Syntax colouring,not applicable
 =endcsv
 
 For LaTeX support you will also need your own copy of MML2OMML.XSL (as described in [LaTeX](#latex)).

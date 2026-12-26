@@ -1340,6 +1340,10 @@ img {
 <li><a href="#inline-maths">Inline Maths</a></li>
 </ul>
 </li>
+<li><a href="#syntax-colouring-with-pygments">Syntax Colouring With Pygments</a><ul>
+<li><a href="#specifying-a-custom-lexer-with-customlexer">Specifying A Custom Lexer with <code>customLexer.</code></a></li>
+</ul>
+</li>
 <li><a href="#task-list-slides">Task List Slides</a></li>
 <li><a href="#slides-with-more-than-one-content-block">Slides With More Than One Content Block</a></li>
 <li><a href="#adding-slide-notes">Adding Slide Notes</a></li>
@@ -1908,6 +1912,12 @@ There are, however, some optional steps that will unlock further capabilities.</
 <td style="text-align: left;">LaTeX formulae</td>
 <td style="text-align: left;">Not Applicable</td>
 </tr>
+<tr>
+<td style="text-align: left;">pygments</td>
+<td style="text-align: left;"><code>pip3 install pygments</code></td>
+<td style="text-align: left;">Syntax colouring</td>
+<td style="text-align: left;">not applicable</td>
+</tr>
 </tbody>
 </table>
 <p>For LaTeX support you will also need your own copy of MML2OMML.XSL (as described in <a href="#latex">LaTeX</a>).</p>
@@ -1974,6 +1984,11 @@ THE SOFTWARE.
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align: left;">7.1.1+</td>
+<td style="text-align: right;">26&nbsp;December&nbsp;2026</td>
+<td style="text-align: left;">Added support for <a href="#syntax-colouring-with-pygments">Pygments syntax colouring in code blocks</a></td>
+</tr>
 <tr>
 <td style="text-align: left;">7.1.1</td>
 <td style="text-align: right;">22&nbsp;December&nbsp;2026</td>
@@ -3195,6 +3210,75 @@ e^{i\pi}+1=0
 <pre><code>The patch loss $`L_{\mathrm{patch}}`$ is minimised over every patch.
 </code></pre>
 <p>The prerequisites are the same as for a <code>math</code> block.</p>
+<h3 id="syntax-colouring-with-pygments">Syntax Colouring With Pygments<a class="headerlink" href="#syntax-colouring-with-pygments" title="Permanent link"></a></h3>
+<p><a id="syntax-colouring-with-pygments"></a></p>
+<p>To use md2pptx&rsquo;s built-in code syntax colouring support you must have the <a href="https://pygments.org/">Pygments</a> Python package installed.
+If the prerequisites are met you can highlight syntax in code blocks.</p>
+<p>Pygments includes support for syntax colouring a large number of programming languages and data formats.
+During development of md2pptx&rsquo;s support for Pygments the following syntaxes were tested:</p>
+<ul>
+<li>Javascript</li>
+<li>Python</li>
+<li>JSON</li>
+<li>XML</li>
+</ul>
+<p>Each of these uses its own <em>lexer</em> - named <code>javascript</code>, <code>python</code>, <code>json</code>, and <code>xml</code> respectively.</p>
+<p>With md2pptx&rsquo;s support Pygments generates annotations using CSS <code>&lt;span style=</code> syntax.
+These are interpreted by md2pptx in the usual way.
+(CSS classes are not used.)</p>
+<p>Here is a simple example of a slide with a Python code fragment.
+This is coloured using the built-in <code>python</code> lexer:</p>
+<pre><code>### A Python Slide
+
+``` python
+for i in range(10):
+    sys.stdout.write(f"{i}\n")
+```
+</code></pre>
+<p>The lexer is specified after the opening triple backticks.
+If the lexer is not supported a message will be displayed and syntax colouring will be turned off in the code block.</p>
+<p>The list of built in lexers is <a href="https://pygments.org/docs/lexers/">here</a>.</p>
+<p>You can add to the list of available lexers.
+To do this</p>
+<ol>
+<li>Write or obtain a package implementing the lexer you want.</li>
+<li>Specify the lexer with metadata - as described in <a href="#specifying-a-custom-lexer-with-custom-lexer">Specifying A Custom Lexer with <code>customLexer.</code></a></li>
+<li>When coding the code block you want to colour specify the lexer by name.</li>
+</ol>
+<h4 id="specifying-a-custom-lexer-with-customlexer">Specifying A Custom Lexer with <code>customLexer.</code><a class="headerlink" href="#specifying-a-custom-lexer-with-customlexer" title="Permanent link"></a></h4>
+<p><a id="specifying-a-custom-lexer-with-custom-lexer"></a></p>
+<p>You might want to specify a non-standard lexer for the following reasons:</p>
+<ul>
+<li>The language or data format might not be supported by the standard lexers.</li>
+<li>You might want to adjust how a standard lexer does syntax colouring.</li>
+</ul>
+<p>This section&rsquo;s example is the latter.</p>
+<p>The built-in Python lexer doesn&rsquo;t colour arbitrary names.
+This example colours a few additional ones:</p>
+<pre><code>from pygments.lexers.python import PythonLexer
+from pygments.token import Name, Keyword
+
+class MyPythonLexer(PythonLexer):
+    EXTRA_KEYWORDS = set(('sys', 'stdout', 'stderr', 'stdin', 'write'))
+
+    def get_tokens_unprocessed(self, text):
+        for index, token, value in PythonLexer.get_tokens_unprocessed(self, text):
+            if token is Name and value in self.EXTRA_KEYWORDS:
+                yield index, Name.Function, value
+                # yield index, Keyword.Pseudo, value
+            else:
+                yield index, token, value
+</code></pre>
+<p>If you save this in <code>myPythonLexer.py</code> in the md2pptx install directory you can replace the standard Python lexer with the following metadata item:</p>
+<pre><code>customLexer.python: MyPythonLexer myPythonLexer
+</code></pre>
+<p>Now the code block above will be coloured using the custom lexer.
+In particular <code>sys</code>, <code>stdout</code>, and <code>write</code> will be rendered in blue.</p>
+<p><strong>Notes</strong></p>
+<ul>
+<li>The custom lexer subclasses the built-in <code>PythonLexer</code> lexer class.</li>
+<li>md2pptx uses the built-in <code>HtmlFormatter</code> formatter class, with some option defaults overridden.</li>
+</ul>
 <h3 id="task-list-slides">Task List Slides<a class="headerlink" href="#task-list-slides" title="Permanent link"></a></h3>
 <p><a id="task-list-slides"></a></p>
 <p>You can create tasks in a subset of the <a href="https://support.omnigroup.com/omnifocus-taskpaper-reference/">Taskpaper</a> format by coding a line that starts with a <code>-</code>:</p>

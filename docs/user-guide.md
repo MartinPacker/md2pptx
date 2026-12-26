@@ -73,6 +73,8 @@ As you can see in the [change log](#change-log), md2pptx is frequently updated -
 	* [LaTeX](#latex)
 		* [Maths As A Code Block](#maths-as-a-code-block)
 		* [Inline Maths](#inline-maths)
+	* [Syntax Colouring With Pygments](#syntax-colouring-with-pygments)
+		* [Specifying A Custom Lexer with `customLexer.`](#specifying-a-custom-lexer-with-customlexer)
 	* [Task List Slides](#task-list-slides)
 	* [Slides With More Than One Content Block](#slides-with-more-than-one-content-block)
 	* [Adding Slide Notes](#adding-slide-notes)
@@ -489,6 +491,7 @@ Independently install any of the following to use the relevant additional functi
 |CairoSVG|`pip3 install cairosvg`|SVG graphics support|`brew install cairo`|
 |GraphViz|`pip3 install graphviz`|Graphviz / DOT diagrams|`brew install graphviz`|
 |latex2mathml|`pip3 install latex2mathml`|LaTeX formulae|Not Applicable|
+|pygments|`pip3 install pygments`|Syntax colouring|not applicable|
 
 For LaTeX support you will also need your own copy of MML2OMML.XSL (as described in [LaTeX](#latex)).
 
@@ -566,6 +569,7 @@ To quote from the python-pptx license statement:
 
 |Level|Date|What|
 |:-|-:|:-|
+|7.1.1+|26&nbsp;December&nbsp;2026|Added support for [Pygments syntax colouring in code blocks](#syntax-colouring-with-pygments)|
 |7.1.1|22&nbsp;December&nbsp;2026|@ADAMAMZAR added the [`DefaultTableCaptionClass`](#styling-every-table-caption-defaulttablecaptionclass) metadata item - per [Issue 250](https://github.com/MartinPacker/md2pptx/issues/250)|
 |7.1|31&nbsp;August&nbsp;2026|@troutrot added the [`textLanguage`](#text-language-textlanguage) metadata item ([Issue 243](https://github.com/MartinPacker/md2pptx/issues/243))&comma; [Inline LaTeX](#inline-maths) support ([Issue 242](https://github.com/MartinPacker/md2pptx/issues/242))&comma; and the [`useTemplateLayout`](#ensuring-a-slides-layout-follows-the-template-usetemplatelayout) metadata item ([Issue 222](https://github.com/MartinPacker/md2pptx/issues/222)).<br/>Added [`dashesAreBullets`](#dashes-as-bullets-dashesarebullets) to allow dashes to be used in bulleted lists (per [Issue 240](https://github.com/MartinPacker/md2pptx/issues/240)).|
 |7.0|17&nbsp;August&nbsp;2026|@troutrot fixed [Issue 231](https://github.com/MartinPacker/md2pptx/issues/231) where metadata couldn't contain colons&comma; added [LaTeX](#latex) support ([Issue 225](https://github.com/MartinPacker/md2pptx/issues/231) and [Issue 233](https://github.com/MartinPacker/md2pptx/issues/233))&comma; and introduced optional "on the slide" footnotes [Issue 232](https://github.com/MartinPacker/md2pptx/issues/232)).<br/>Added a sample post-install script ([Issue 235](https://github.com/MartinPacker/md2pptx/issues/235)).<br/>@ramgao enhanced the XSL finding logic ([Issue 237]([https://github.com/MartinPacker/md2pptx/issues/237)).|
@@ -1450,6 +1454,88 @@ You can also set a formula within a line of text, using GitHub's inline form - a
     The patch loss $`L_{\mathrm{patch}}`$ is minimised over every patch.
 
 The prerequisites are the same as for a `math` block.
+
+### Syntax Colouring With Pygments
+<a id="syntax-colouring-with-pygments"></a>
+
+To use md2pptx's built-in code syntax colouring support you must have the [Pygments](https://pygments.org/) Python package installed.
+If the prerequisites are met you can highlight syntax in code blocks.
+
+Pygments includes support for syntax colouring a large number of programming languages and data formats.
+During development of md2pptx's support for Pygments the following syntaxes were tested:
+
+* Javascript
+* Python
+* JSON
+* XML
+
+Each of these uses its own *lexer* - named `javascript`, `python`, `json`, and `xml` respectively.
+
+With md2pptx's support Pygments generates annotations using CSS `<span style=` syntax.
+These are interpreted by md2pptx in the usual way.
+(CSS classes are not used.)
+
+Here is a simple example of a slide with a Python code fragment.
+This is coloured using the built-in `python` lexer:
+
+    ### A Python Slide
+    
+    ``` python
+    for i in range(10):
+        sys.stdout.write(f"{i}\n")
+    ```
+
+The lexer is specified after the opening triple backticks.
+If the lexer is not supported a message will be displayed and syntax colouring will be turned off in the code block.
+
+The list of built in lexers is [here](https://pygments.org/docs/lexers/).
+
+You can add to the list of available lexers.
+To do this
+
+1. Write or obtain a package implementing the lexer you want.
+1. Specify the lexer with metadata - as described in [Specifying A Custom Lexer with `customLexer.`](#specifying-a-custom-lexer-with-custom-lexer)
+1. When coding the code block you want to colour specify the lexer by name.
+
+#### Specifying A Custom Lexer with `customLexer.`
+<a id="specifying-a-custom-lexer-with-custom-lexer"></a>
+
+You might want to specify a non-standard lexer for the following reasons:
+
+* The language or data format might not be supported by the standard lexers.
+* You might want to adjust how a standard lexer does syntax colouring.
+
+This section's example is the latter.
+
+The built-in Python lexer doesn't colour arbitrary names.
+This example colours a few additional ones:
+
+    from pygments.lexers.python import PythonLexer
+    from pygments.token import Name, Keyword
+    
+    class MyPythonLexer(PythonLexer):
+        EXTRA_KEYWORDS = set(('sys', 'stdout', 'stderr', 'stdin', 'write'))
+    
+        def get_tokens_unprocessed(self, text):
+            for index, token, value in PythonLexer.get_tokens_unprocessed(self, text):
+                if token is Name and value in self.EXTRA_KEYWORDS:
+                    yield index, Name.Function, value
+                    # yield index, Keyword.Pseudo, value
+                else:
+                    yield index, token, value
+
+If you save this in `myPythonLexer.py` in the md2pptx install directory you can replace the standard Python lexer with the following metadata item:
+
+    customLexer.python: MyPythonLexer myPythonLexer
+
+Now the code block above will be coloured using the custom lexer.
+In particular `sys`, `stdout`, and `write` will be rendered in blue.
+
+**Notes**
+
+* The custom lexer subclasses the built-in `PythonLexer` lexer class.
+* md2pptx uses the built-in `HtmlFormatter` formatter class, with some option defaults overridden.
+
 
 ### Task List Slides
 <a id="task-list-slides"></a>
