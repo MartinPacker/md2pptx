@@ -14,6 +14,17 @@ or
   `md2pptx output.pptx < input.markdown`
 
 
+### Exit status
+
+| Code | Result |
+| --- | --- |
+| 0 | The presentation was saved without missing media placeholders. |
+| 1 | Processing stopped, for example because the input was missing or empty. |
+| 2 | The presentation was saved with one or more `Missing Media` placeholders. |
+
+When running md2pptx from a script, code 2 lets you inspect the generated
+presentation and fix the missing files before publishing it.
+
 ### Supported Python Releases
 
 As was previously mentioned, Python 3 is required.
