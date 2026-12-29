@@ -3103,6 +3103,11 @@ If you want graphics or videos to appear in cards you must specify a non-zero va
 
 would cause the graphics and videos to be scaled to fit into a 0.75 inch square.
 
+If the requested square is too large, md2pptx reduces it to fit the card width
+and the space below the card title, allowing for the graphic padding. It reports
+the reduction when processing that slide. Missing media placeholders use the
+same bounds.
+
 The default is `0`, that is no graphics.
 
 <a id="card-graphic-padding-cardgraphicpadding"></a>

@@ -2435,6 +2435,18 @@ def createListBlock(slideInfo, slide, renderingRectangle, listBlockNumber):
             # Zero card title height
             cardTitleHeight = 0
 
+        # The graphic, video or placeholder occupies a padded square below
+        # the title. Limit it before reserving space for the body text.
+        if cardGraphicSizeRaw > 0 and any(
+            card.graphic or card.mediaInfo is not None for card in slideInfo.cards
+        ):
+            available = max(0, min(cardWidth, cardHeight - cardTitleHeight))
+            cardGraphicPadding = max(0, min(cardGraphicPadding, available // 2))
+            maxGraphicSize = available - 2 * cardGraphicPadding
+            if cardGraphicSizeRaw > maxGraphicSize:
+                cardGraphicSizeRaw = maxGraphicSize
+                print("CardGraphicSize reduced to fit the available card area.")
+
         ###########################################################
         # Work out card positions - based on the various layouts  #
         ###########################################################
@@ -2665,11 +2677,9 @@ def createListBlock(slideInfo, slide, renderingRectangle, listBlockNumber):
         cardMediaShape = card.mediaShape
 
         # Get dimensions of any graphic
-        if cardGraphicShape is not None :
+        if cardGraphicShape is not None and not card.missingCardGraphic:
             cardMediaNativeWidth, cardMediaNativeHeight = card.graphicDimensions
-
-
-        elif cardMediaShape is not None:
+        elif cardMediaShape is not None and not card.missingCardMedia:
             cardMediaNativeWidth, cardMediaNativeHeight, _, _ = card.mediaDimensions
 
         else:
@@ -2835,8 +2845,8 @@ def createListBlock(slideInfo, slide, renderingRectangle, listBlockNumber):
                             cardGraphicPadding
 
                 else:
-                    cardGraphicShape.top = cardBodyShape.top + \
-                        int((cardBodyHeight - cardGraphicSizeRaw) / 2)
+                    shape = cardMediaShape if cardMediaShape is not None else cardGraphicShape
+                    shape.top = cardBodyShape.top + int((cardBodyHeight - cardMediaHeight) / 2)
 
             # Horizontally position card graphic shape
             if cardLayout == "horizontal":
@@ -5781,7 +5791,7 @@ for line in metadata_lines:
                 f'CardTitlePosition value \'{value}\' unsupported. "inside", "above", "before", or "after" required.'
             )
 
-    elif name == "cardGraphicPosition":
+    elif name == "cardgraphicposition":
         if value in ["before", "after"]:
             globals.processingOptions.setOptionValues(name, value)
         else:
@@ -6569,7 +6579,7 @@ for lineNumber, line in enumerate(linesAfterConcatenation):
                         metadataKey, metadataValue, ""
                     )
 
-                elif metadataKey == "cardGraphicPosition":
+                elif metadataKey == "cardgraphicposition":
                     # Card graphic position - before or after
                     globals.processingOptions.dynamicallySetOption(
                         metadataKey, metadataValue, ""
