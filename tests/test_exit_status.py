@@ -21,6 +21,19 @@ def convert(tmp_path, *args, markdown=""):
     )
 
 
+@pytest.mark.parametrize("from_file", [False, True])
+def test_whitespace_only_input_does_not_create_an_empty_deck(tmp_path, from_file):
+    blank = " \t\n\n  \n"
+    if from_file:
+        (tmp_path / "blank.md").write_text(blank)
+        result = convert(tmp_path, "blank.md", "out.pptx")
+    else:
+        result = convert(tmp_path, "out.pptx", markdown=blank)
+    assert result.returncode == 1
+    assert "Empty input file" in result.stdout
+    assert not (tmp_path / "out.pptx").exists()
+
+
 def test_success_from_stdin(tmp_path):
     result = convert(tmp_path, "out.pptx", markdown="# Title\n")
     assert result.returncode == 0, result.stderr
@@ -30,6 +43,7 @@ def test_success_from_stdin(tmp_path):
 @pytest.mark.parametrize("media", [
     "![](missing.png)",
     "![](missing.svg)",
+    "![](missing.eps)",
     '<video width="400" height="300" src="missing.mp4"></video>',
     "|![](missing.png)|![](also-missing.png)|",
 ])

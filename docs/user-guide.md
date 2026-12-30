@@ -3117,7 +3117,10 @@ You can specify space around the graphic or video on a card. For example:
 
     cardGraphicPadding: 0.5
 
-will leave a space of 0.5 inches around the graphics and videos. The default is `0.1`, leaving a 0.1 inch pad around them.
+will leave a space of 0.5 inches around the graphics and videos. If the padding
+alone would use all the available width or height below the title, md2pptx
+reports this and omits the padding on that slide.
+The default is `0.1`, leaving a 0.1 inch pad around them.
 
 <a id="code-metadata"></>
 #### Code Metadata

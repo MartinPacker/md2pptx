@@ -2441,7 +2441,11 @@ def createListBlock(slideInfo, slide, renderingRectangle, listBlockNumber):
             card.graphic or card.mediaInfo is not None for card in slideInfo.cards
         ):
             available = max(0, min(cardWidth, cardHeight - cardTitleHeight))
-            cardGraphicPadding = max(0, min(cardGraphicPadding, available // 2))
+            cardGraphicPadding = max(0, cardGraphicPadding)
+            if cardGraphicPadding and 2 * cardGraphicPadding >= available:
+                # Clamping to half the space would leave a zero-sized picture.
+                cardGraphicPadding = 0
+                print("CardGraphicPadding ignored because it leaves no room for media.")
             maxGraphicSize = available - 2 * cardGraphicPadding
             if cardGraphicSizeRaw > maxGraphicSize:
                 cardGraphicSizeRaw = maxGraphicSize
@@ -5061,7 +5065,7 @@ else:
 
     input_file = sys.stdin.readlines()
 
-if len(input_file) == 0:
+if not any(line.strip() for line in input_file):
     print("Empty input file. Terminating")
     sys.exit(1)
 

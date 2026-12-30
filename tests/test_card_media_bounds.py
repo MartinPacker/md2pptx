@@ -16,13 +16,13 @@ SCRIPT = Path(__file__).resolve().parents[1] / "md2pptx"
 
 @pytest.mark.parametrize("layout", ["horizontal", "vertical"])
 @pytest.mark.parametrize("position", ["before", "after"])
-@pytest.mark.parametrize("size", [0.75, 15])
-def test_card_media_fits_its_padded_body(tmp_path, layout, position, size):
+@pytest.mark.parametrize("size, padding", [(0.75, 0.2), (15, 0.2), (0.75, 20)])
+def test_card_media_fits_its_padded_body(tmp_path, layout, position, size, padding):
     Image.new("RGB", (120, 40), "blue").save(tmp_path / "wide.png")
     source = f"""cardLayout: {layout}
 cardGraphicPosition: {position}
 cardGraphicSize: {size}
-cardGraphicPadding: 0.2
+cardGraphicPadding: {padding}
 cardShape: rounded
 
 ### Cards
@@ -59,7 +59,8 @@ cardShape: rounded
     assert picture.width == pytest.approx(3 * picture.height, abs=3)
     if size == 0.75:
         assert picture.width == Inches(size)
-    pad = Inches(0.2)
+    assert ("CardGraphicPadding ignored" in result.stdout) == (padding == 20)
+    pad = Inches(0 if padding == 20 else padding)
     for card, media, body in zip(cards, [picture, placeholder], [text["One"], text["Two"]]):
         assert media.width > 0 and media.height > 0
         assert media.left >= card.left + pad - 1
