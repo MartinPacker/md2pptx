@@ -2618,6 +2618,11 @@ For example:
 
 would cause the graphics and videos to be scaled to fit into a 0.75 inch square.
 
+If the requested square is too large, md2pptx reduces it to fit the card width
+and the space below the card title, allowing for the graphic padding.
+It reports the reduction when processing that slide.
+Missing media placeholders use the same bounds.
+
 The default is `0`, that is no graphics.
 
 <a id="card-graphic-padding-cardgraphicpadding"></a>
@@ -2631,7 +2636,7 @@ For example:
 will leave a space of 0.5 inches around the graphics and videos. The default is `0.1`, \
 leaving a 0.1 inch pad around them.
 
-<a id="code-metadata"></>
+<a id="code-metadata"></a>
 #### Code Metadata
 
 You can adjust how code slides display their content.

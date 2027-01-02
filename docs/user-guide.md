@@ -569,7 +569,8 @@ To quote from the python-pptx license statement:
 
 |Level|Date|What|
 |:-|-:|:-|
-|7.2|27&nbsp;December&nbsp;2026|Added support for [Pygments syntax colouring in code blocks](#syntax-colouring-with-pygments)|
+|7.3|2&nbsp;January&nbsp;2027|@TheCryGirl addressed issues [154](https://github.com/MartinPacker/md2pptx/issues/154)&comma; [234](https://github.com/MartinPacker/md2pptx/issues/234)&comma; [246](https://github.com/MartinPacker/md2pptx/issues/246)&comma; [252](https://github.com/MartinPacker/md2pptx/issues/252)&comma; and [253](https://github.com/MartinPacker/md2pptx/issues/253) - setting return codes&comma; supporting live links to equations&comma; and enforcing card graphic bounds. |
+|7.2|27&nbsp;December&nbsp;2026|Added support for [Pygments syntax colouring in code blocks](#syntax-colouring-with-pygments).|
 |7.1.1|22&nbsp;December&nbsp;2026|@ADAMAMZAR added the [`DefaultTableCaptionClass`](#styling-every-table-caption-defaulttablecaptionclass) metadata item - per [Issue 250](https://github.com/MartinPacker/md2pptx/issues/250)|
 |7.1|31&nbsp;August&nbsp;2026|@troutrot added the [`textLanguage`](#text-language-textlanguage) metadata item ([Issue 243](https://github.com/MartinPacker/md2pptx/issues/243))&comma; [Inline LaTeX](#inline-maths) support ([Issue 242](https://github.com/MartinPacker/md2pptx/issues/242))&comma; and the [`useTemplateLayout`](#ensuring-a-slides-layout-follows-the-template-usetemplatelayout) metadata item ([Issue 222](https://github.com/MartinPacker/md2pptx/issues/222)).<br/>Added [`dashesAreBullets`](#dashes-as-bullets-dashesarebullets) to allow dashes to be used in bulleted lists (per [Issue 240](https://github.com/MartinPacker/md2pptx/issues/240)).|
 |7.0|17&nbsp;August&nbsp;2026|@troutrot fixed [Issue 231](https://github.com/MartinPacker/md2pptx/issues/231) where metadata couldn't contain colons&comma; added [LaTeX](#latex) support ([Issue 225](https://github.com/MartinPacker/md2pptx/issues/231) and [Issue 233](https://github.com/MartinPacker/md2pptx/issues/233))&comma; and introduced optional "on the slide" footnotes [Issue 232](https://github.com/MartinPacker/md2pptx/issues/232)).<br/>Added a sample post-install script ([Issue 235](https://github.com/MartinPacker/md2pptx/issues/235)).<br/>@ramgao enhanced the XSL finding logic ([Issue 237]([https://github.com/MartinPacker/md2pptx/issues/237)).|
@@ -1447,14 +1448,14 @@ and get a slide that looks like this:
 1. You can code `maths` instead of `math`.
 
 Link to the slide containing the numbered equation above with
-`[Equation (1.3.4)](#eq:1.3.4)`. Use the exact number from the opening fence,
-including any capital letters. The link text is up to you. References can
-precede or follow the equation, and several references can share a target.
-
-Each referenced number must be unique in the presentation. Text links to
-missing or duplicate numbers stay unlinked and are reported under
-**Hyperlink Reference Errors**. An explicit slide anchor such as `[eq:1.3.4]`
-takes precedence if you have already defined one.
+`[Equation (1.3.4)](#eq:1.3.4)`.
+Use the exact number from the opening fence, including any capital letters.
+The link text is up to you.
+References can precede or follow the equation, and several references can share a target.
+Each referenced number must be unique in the presentation.
+Text links to missing or duplicate numbers stay unlinked and are reported under
+**Hyperlink Reference Errors**.
+An explicit slide anchor such as `[eq:1.3.4]` takes precedence if you have already defined one.
 
 #### Inline Maths
 <a id="inline-maths"></a>
@@ -3114,9 +3115,9 @@ If you want graphics or videos to appear in cards you must specify a non-zero va
 would cause the graphics and videos to be scaled to fit into a 0.75 inch square.
 
 If the requested square is too large, md2pptx reduces it to fit the card width
-and the space below the card title, allowing for the graphic padding. It reports
-the reduction when processing that slide. Missing media placeholders use the
-same bounds.
+and the space below the card title, allowing for the graphic padding.
+It reports the reduction when processing that slide.
+Missing media placeholders use the same bounds.
 
 The default is `0`, that is no graphics.
 
@@ -3127,12 +3128,9 @@ You can specify space around the graphic or video on a card. For example:
 
     cardGraphicPadding: 0.5
 
-will leave a space of 0.5 inches around the graphics and videos. If the padding
-alone would use all the available width or height below the title, md2pptx
-reports this and omits the padding on that slide.
-The default is `0.1`, leaving a 0.1 inch pad around them.
+will leave a space of 0.5 inches around the graphics and videos. The default is `0.1`, leaving a 0.1 inch pad around them.
 
-<a id="code-metadata"></>
+<a id="code-metadata"></a>
 #### Code Metadata
 
 You can adjust how code slides display their content.

@@ -8,7 +8,12 @@ Copy it to the md2pptx install directory as `mml2omml.xsl`, or specify its locat
 
     mathxsl: ~/md2pptx/MML2OMML.XSL
 
-If the prerequisites are met you can code equations such as
+If the prerequisites are met you can code equations using LaTeX in one of two ways:
+
+#### Maths As A Code Block
+<a id="block-maths"></a>
+
+You can specify that equations appear in a block. For example
 
     ### Numbered equation
 
@@ -16,11 +21,24 @@ If the prerequisites are met you can code equations such as
     e^{i\pi}+1=0
     ```
 
-and get slides that look like this:
+and get a slide that looks like this:
 
 ![](equation.png)
 
-**Note:** The equation number is optional and can be any character string you like.
+**Notes:**
+
+1. The equation number is optional and can be any character string you like.
+1. You can code `maths` instead of `math`.
+
+Link to the slide containing the numbered equation above with
+`[Equation (1.3.4)](#eq:1.3.4)`.
+Use the exact number from the opening fence, including any capital letters.
+The link text is up to you.
+References can precede or follow the equation, and several references can share a target.
+Each referenced number must be unique in the presentation.
+Text links to missing or duplicate numbers stay unlinked and are reported under
+**Hyperlink Reference Errors**.
+An explicit slide anchor such as `[eq:1.3.4]` takes precedence if you have already defined one.
 
 #### Inline Maths
 <a id="inline-maths"></a>

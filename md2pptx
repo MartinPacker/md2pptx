@@ -8,7 +8,7 @@ First argument is file to write to
 Reads from stdin
 """
 
-md2pptx_level = "7.2+"
+md2pptx_level = "7.3"
 md2pptx_date = "2 January, 2027"
 
 minimumPython = (3, 11)
