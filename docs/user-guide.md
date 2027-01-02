@@ -1446,6 +1446,16 @@ and get a slide that looks like this:
 1. The equation number is optional and can be any character string you like.
 1. You can code `maths` instead of `math`.
 
+Link to the slide containing the numbered equation above with
+`[Equation (1.3.4)](#eq:1.3.4)`. Use the exact number from the opening fence,
+including any capital letters. The link text is up to you. References can
+precede or follow the equation, and several references can share a target.
+
+Each referenced number must be unique in the presentation. Text links to
+missing or duplicate numbers stay unlinked and are reported under
+**Hyperlink Reference Errors**. An explicit slide anchor such as `[eq:1.3.4]`
+takes precedence if you have already defined one.
+
 #### Inline Maths
 <a id="inline-maths"></a>
 
