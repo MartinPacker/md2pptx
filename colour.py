@@ -63,9 +63,8 @@ def parseRGB(str):
         if len(g1) == 6:
             # Full-length RGB value
             return (True, g1)
-        else:
+        if len(g1) == 3:
             # Shorthand for when digits are repeated in each of R, G, and B
             return(True, (g1[0] * 2) + (g1[1] * 2) +(g1[2] * 2))
-    else:
-        return (False, "")
+    return (False, "")
 

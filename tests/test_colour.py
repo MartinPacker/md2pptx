@@ -58,6 +58,8 @@ def test_parse_colour_unknown_theme_falls_back_to_accent_1(capsys):
         ("#12abEF", (True, "12abEF")),
         ("#000000", (True, "000000")),
         ("#FFFFFF", (True, "FFFFFF")),
+        ("#a1F", (True, "aa11FF")),
+        ("#1234", (False, "")),
         ("#12345", (False, "")),  # too short
         ("#1234567", (True, "123456")),  # regex matches a 6-digit prefix
         ("123456", (False, "")),  # missing leading '#'
