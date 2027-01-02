@@ -316,7 +316,9 @@ class PptxMath:
                 oneLine = oneLine[:57] + "..."
             sys.stderr.write(f"Math conversion failed for '{oneLine}': {e}\n")
             p.text = latex
+            eq_number = None
 
         # Must be called after injection: serialises and re-parses the sp
         # element to hoist xmlns:a14 / xmlns:mc to <p:sp> level.
         _hoist_math_namespaces(math_box)
+        return eq_number

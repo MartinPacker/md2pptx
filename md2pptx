@@ -44,6 +44,7 @@ import platform
 import shutil
 import socket
 from pptx.oxml import parse_xml
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.oxml.ns import qn
 import uuid
 import funnel
@@ -891,7 +892,7 @@ def addClonedShape(slide, shape1):
 
 # Get the slide object the run is in
 def SlideFromRun(run):
-    return run._parent._parent._parent._parent._parent
+    return run.part.slide
 
 
 # Get the slide object the picture is in
@@ -904,39 +905,14 @@ def SlideFromPicture(picture):
 # Note: To get just a tooltip make to_slide be the source slide
 #       so it links to itself.
 def createRunHyperlinkOrTooltip(run, to_slide, tooltipText=""):
-    # Get hold of the shape the run is in
-    if run._parent._parent._parent.__class__.__name__ == "_Cell":
-        # Run in a table cell has to be handled differently
-        shape = (
-            run._parent._parent._parent._parent._parent._parent._parent._graphic_frame
-        )
-    else:
-        # Ordinary text run
-        shape = run._parent._parent._parent
-
-    if to_slide == None:
+    # The run's part owns the relationship, including for runs in table cells.
+    if to_slide is None:
         to_slide = SlideFromRun(run)
-    hl = run.hyperlink
-    sca = shape.click_action
-    sca_hl = sca.hyperlink
-
-    # Add a click action to generate an internal hyperlink address
-    sca.target_slide = to_slide
-
-    # Use that internal hyperlink address for the run
-    hl.address = sca_hl.address
-
-    # Also clone the hyperlink click action
-    hl._hlinkClick.action = sca_hl._hlink.action
-
-    if tooltipText != "":
-        hl._hlinkClick.set("tooltip", tooltipText)
-
-    # Also clone the hyperlink rId
-    hl._hlinkClick.rId = sca_hl._hlink.rId
-
-    # Delete the shape click action
-    sca.target_slide = None
+    rId = run.part.relate_to(to_slide.part, RT.SLIDE)
+    link = run._r.get_or_add_rPr().add_hlinkClick(rId)
+    link.action = "ppaction://hlinksldjump"
+    if tooltipText:
+        link.set("tooltip", tooltipText)
 
 
 # Creates a hyperlink to another slide or a URL and/or a tooltip - for a
@@ -1718,7 +1694,11 @@ def handleRunPython(pythonType, prs, slide, renderingRectangle, codeLinesOrFile,
 def handleMath(prs, slide, renderingRectangle, codeLines, codeType):
     m = pptx_math.PptxMath()
 
-    m.run(prs, slide, renderingRectangle, codeLines, codeType)
+    number = m.run(prs, slide, renderingRectangle, codeLines, codeType)
+    if number:
+        href = "eq:" + number
+        # A repeated number must never silently link to the last equation.
+        equationSlides[href] = None if href in equationSlides else slide
 
 def handleCode(prs, slide, renderingRectangle, codeLines, codeType):
     c = pptx_code.PptxCode()
@@ -1783,7 +1763,7 @@ def createCodeBlock(slideInfo, slide, renderingRectangle, codeBlockNumber):
                 return slide
 
             elif codeType.startswith("math") or codeType.startswith("maths"):
-                handleMath(prs, slide, renderingRectangle, codeLines[1:-1], codeType)
+                handleMath(prs, slide, renderingRectangle, codeLines[1:-1], codeTypeRaw)
 
                 return slide
 
@@ -6196,6 +6176,7 @@ tasks = []
 sequence = []
 
 slideHrefs = {}
+equationSlides = {}
 
 # Each of these is a picture, then a href, then a tooltip - as a tuple
 pictureInfos = []
@@ -7356,6 +7337,13 @@ if globals.processingOptions.getCurrentOption("sectionArrows"):
 # Fix up any internal links                                                          #
 #                                                                                    #
 ######################################################################################
+def internalLinkTarget(href):
+    # Explicit slide and card anchors take precedence over equation numbers.
+    if href in slideHrefs:
+        return prs.slides[slideHrefs[href] - 2 + templateSlideCount]
+    return equationSlides.get(href)
+
+
 xrefCheck_errors = False
 for href in globals.href_runs.keys():
     runs = globals.href_runs[href]
@@ -7366,24 +7354,24 @@ for href in globals.href_runs.keys():
     else:
         run_list = [runs]
     
-    if href in slideHrefs.keys():
+    target = internalLinkTarget(href)
+    if target is not None:
         for run in run_list:
-            createRunHyperlinkOrTooltip(
-                run, prs.slides[slideHrefs[href] - 2 + templateSlideCount], ""
-            )
+            createRunHyperlinkOrTooltip(run, target, "")
     else:
-        # No id defined with that name
+        # No unique target with that name
         if not xrefCheck_errors:
             # First time in this run a cross reference error occurred
             xrefCheck_errors = True
             print("\nHyperlink Reference Errors")
             print("--------------------------")
 
+        reason = " (duplicate equation number)" if href in equationSlides else ""
         for run in run_list:
             print(
                 "Slide "
                 + str(prs.slides.index(SlideFromRun(run)) + 1 - templateSlideCount)
-                + f": '{href}'"
+                + f": '{href}'{reason}"
             )
 
 # Each picture appears in pictures
@@ -7393,15 +7381,10 @@ for href in globals.href_runs.keys():
 # fix up any clickable picture links
 for (picture, href, tooltip, figcap) in pictureInfos:
     # Pick up link target - if any
-    if href == None:
-        target = None
-    else:
-        if href[1:] in slideHrefs.keys():
-            # Is an internal link
-            target = prs.slides[slideHrefs[href[1:]] - 2 + templateSlideCount]
-        else:
-            # Is an external Link
-            target = href
+    target = href
+    if href and href.startswith("#"):
+        if href[1:] in slideHrefs or href.startswith("#eq:"):
+            target = internalLinkTarget(href[1:])
 
     createPictureHyperlinkOrTooltip(picture, target, tooltip)
 
